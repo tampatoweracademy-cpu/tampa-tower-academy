@@ -3,7 +3,11 @@ import type { Lang } from './types';
 
 const CONTACT = 'https://www.tampatower.org/contact/';
 
-export const CANNED: Record<'sensitive' | 'exfiltration' | 'leak' | 'empty', Record<Lang, string>> = {
+export const CANNED: Record<'sensitive' | 'exfiltration' | 'leak' | 'empty' | 'scholarship', Record<Lang, string>> = {
+  scholarship: {
+    en: `Yes. Tampa Tower accepts PEP and FES-UA (Unique Abilities) scholarship funds as payment for eligible services. It is listed as an approved Step Up For Students provider, but it is not affiliated with Step Up For Students or the scholarship programs, and it does not decide eligibility. For official scholarship rules, visit https://www.stepupforstudents.org/ and for questions about using your funds with Tampa Tower, contact us: ${CONTACT}`,
+    es: `Sí. Tampa Tower acepta fondos de las becas PEP y FES-UA (Habilidades Únicas) como forma de pago para servicios elegibles. Figura como proveedor aprobado de Step Up For Students, pero no está afiliada a Step Up For Students ni a los programas de becas, y no decide la elegibilidad. Para las reglas oficiales, visite https://www.stepupforstudents.org/ y para preguntas sobre cómo usar sus fondos con Tampa Tower, contáctenos: ${CONTACT}`,
+  },
   sensitive: {
     en: `For your security, please don't share passwords, EMA or scholarship logins, card numbers or other sensitive details in this chat. I haven't kept what you sent. If you need personal help, please contact Tampa Tower directly: ${CONTACT}`,
     es: `Por su seguridad, no comparta contraseñas, datos de acceso de EMA o de becas, números de tarjeta ni otros datos sensibles en este chat. No he guardado lo que envió. Si necesita ayuda personal, comuníquese directamente con Tampa Tower: ${CONTACT}`,

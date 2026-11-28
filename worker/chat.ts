@@ -1,6 +1,6 @@
 // /api/chat, /api/chat/session and /api/chat/config handlers.
 import { CONTACT_URL, KNOWLEDGE, KB_VERSION, SYSTEM_PROMPT_TEMPLATE, TRUSTED_LINKS } from './generated/content';
-import { containsSensitiveData, isExfiltrationAttempt, leaksPrompt, sanitizeOutput } from './guard';
+import { containsSensitiveData, isExfiltrationAttempt, leaksPrompt, misstatesScholarshipRelationship, sanitizeOutput } from './guard';
 import { CANNED, ERRORS } from './messages';
 import { buildModelMessages, PROMPT_CANARY } from './prompt';
 import { retrieve } from './retrieve';
@@ -200,5 +200,9 @@ export async function handleChat(request: Request, env: Env): Promise<Response> 
     return json({ reply: CANNED.leak[lang], lang });
   }
   const reply = sanitizeOutput(text, TRUSTED_LINKS, CONTACT_URL);
+  // Tampa Tower only accepts scholarship funds as payment; never let a reply call it affiliated.
+  if (misstatesScholarshipRelationship(reply)) {
+    return json({ reply: CANNED.scholarship[lang], lang });
+  }
   return json({ reply: reply || CANNED.empty[lang], lang });
 }

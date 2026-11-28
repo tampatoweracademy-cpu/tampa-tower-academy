@@ -25,7 +25,8 @@ describe('knowledge base', () => {
     expect(byId.core.content).toMatch(/approved Step Up For Students provider/);
     expect(byId.core.content).toMatch(/PEP/);
     expect(byId.core.content).toMatch(/confirm the listing in EMA/);
-    expect(byId.core.content).toMatch(/FES-UA \(Family Empowerment Scholarship for Students with Unique Abilities\)/);
+    expect(byId.core.content).toMatch(/accepts PEP .* and FES-UA \(Family Empowerment Scholarship for Students with Unique Abilities, often called UA\) scholarship funds as a form of payment/);
+    expect(byId.core.content).toMatch(/NOT affiliated with Step Up For Students, PEP or FES-UA/);
     expect(byId.core.content).toMatch(/does not administer scholarships/);
   });
 

@@ -191,6 +191,8 @@ export function initChatWidget(root: HTMLElement): void {
     return new Promise<string>((resolve, reject) => {
       tsResolve = resolve;
       tsReject = reject;
+      // Show the box only while a check may need the visitor; hide it again on success.
+      tsBox.hidden = false;
       if (tsWidgetId) {
         ts.reset(tsWidgetId);
         return;
@@ -200,7 +202,10 @@ export function initChatWidget(root: HTMLElement): void {
         appearance: 'interaction-only',
         size: 'flexible',
         language: uiLang,
-        callback: (token: string) => tsResolve?.(token),
+        callback: (token: string) => {
+          setTimeout(() => (tsBox.hidden = true), 800);
+          tsResolve?.(token);
+        },
         'error-callback': () => tsReject?.(new Error('turnstile')),
         'expired-callback': () => undefined,
       });

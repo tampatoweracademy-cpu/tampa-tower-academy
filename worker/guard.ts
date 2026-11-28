@@ -102,6 +102,28 @@ export function sanitizeOutput(text: string, trusted: TrustedLink[], contactUrl:
   return out;
 }
 
+const SCHOLARSHIP_TERMS = /\b(PEP|FES(?:[- ]?UA)?|UA|Unique Abilities|Habilidades [ÚU]nicas|Step Up|scholarships?|becas?)\b/i;
+const RELATIONSHIP = String.raw`(?:affiliat\w*|partner\w*|associat\w*|relationship|endorsed|sponsored|afiliad\w*|asociad\w*|relaci[oó]n|socio\w*|respaldad\w*)`;
+const RELATIONSHIP_TERM = new RegExp(String.raw`\b${RELATIONSHIP}`, 'gi');
+// A negation only counts when it sits right before the relationship word
+// ("is not affiliated", "no está afiliada", "neither ... nor partnered").
+const NEGATED_BEFORE = /\b(?:not|no|never|isn'?t|aren'?t|nor|ni|nunca)\s+(?:\S+\s+){0,2}$/i;
+
+/**
+ * True if the reply describes Tampa Tower as affiliated/partnered/associated with a
+ * scholarship program or Step Up For Students without negating it. Tampa Tower only
+ * accepts those scholarship funds as payment.
+ */
+export function misstatesScholarshipRelationship(text: string): boolean {
+  return text.split(/(?<=[.!?])\s+|\n+/).some((s) => {
+    if (!SCHOLARSHIP_TERMS.test(s)) return false;
+    for (const m of s.matchAll(RELATIONSHIP_TERM)) {
+      if (!NEGATED_BEFORE.test(s.slice(0, m.index))) return true;
+    }
+    return false;
+  });
+}
+
 /** True if the output appears to echo the hidden prompt. */
 export function leaksPrompt(output: string, canary: string, systemPrompt: string): boolean {
   if (output.includes(canary)) return true;

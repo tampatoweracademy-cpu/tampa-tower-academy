@@ -219,7 +219,7 @@
   .tt-typing::after { content: ' ●●●'; letter-spacing: 2px; animation: tt-pulse 1.2s infinite ease-in-out; }
   @keyframes tt-pulse { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
 
-  .tt-turnstile:empty { display: none; }
+  .tt-turnstile:empty, .tt-turnstile[hidden] { display: none; }
   .tt-turnstile { padding: 0.4rem 0.75rem 0; }
 
   .tt-form {
