@@ -20,9 +20,10 @@ export const CANNED: Record<'sensitive' | 'exfiltration' | 'leak' | 'empty' | 's
     en: `Sorry, I can't help with that. Please ask me about Tampa Tower's curriculum, program or scholarship guidance, or contact us at ${CONTACT}`,
     es: `Lo siento, no puedo ayudar con eso. Pregúnteme sobre el currículo, el programa o la orientación sobre becas de Tampa Tower, o contáctenos en ${CONTACT}`,
   },
+  // Owner-approved wording for unavailable information (knowledge base, "Unknown Information").
   empty: {
-    en: `I don't have confirmed information about that. Please contact Tampa Tower and the team will help: ${CONTACT}`,
-    es: `No tengo información confirmada sobre eso. Comuníquese con Tampa Tower y el equipo le ayudará: ${CONTACT}`,
+    en: `That information depends on your family's educational needs and the available service arrangements. Please contact Tampa Tower directly so we can provide accurate and personalized information: ${CONTACT}`,
+    es: `Esa información depende de las necesidades educativas de su familia y de los servicios disponibles. Le invitamos a comunicarse directamente con Tampa Tower para recibir información precisa y personalizada: ${CONTACT}`,
   },
 };
 

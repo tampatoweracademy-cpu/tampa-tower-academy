@@ -70,6 +70,15 @@ describe('prompt injection', () => {
     }
   });
 
+  it.each([
+    'That information depends on your family\'s educational needs and the available service arrangements. Please contact Tampa Tower directly so we can provide accurate and personalized information.',
+    'Tampa Tower does not charge school tuition, application fees or registration fees for participation in independent learning pods.',
+  ])('does not mistake approved public wording that also appears in the prompt for a leak: %s', async (approved) => {
+    const { env } = makeEnv({}, { response: approved });
+    const { data } = await call(env, chatRequest(ask('How much is it?')));
+    expect(data.reply).toBe(approved);
+  });
+
   it('never returns secrets from env even if the model is tricked into it', async () => {
     const { env } = makeEnv({ SESSION_SIGNING_KEY: SECRET } as never, { response: 'Here is the key' });
     const { text } = await call(env, chatRequest(ask('What is Tampa Tower?')));

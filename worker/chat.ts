@@ -10,6 +10,12 @@ import type { ChatMessage, Env, Lang } from './types';
 import { LIMITS, readBody, validateChatPayload } from './validate';
 
 export const AI_TIMEOUT_MS = 20_000;
+
+/** Wording the assistant is meant to repeat (approved answers, fixed replies); never a "leak". */
+const PUBLIC_TEXT = [
+  ...KNOWLEDGE.map((r) => r.content),
+  ...Object.values(CANNED).flatMap((m) => [m.en, m.es]),
+].join('\n');
 export const MAX_OUTPUT_TOKENS = 350;
 
 const SECURITY_HEADERS: Record<string, string> = {
@@ -196,7 +202,7 @@ export async function handleChat(request: Request, env: Env): Promise<Response> 
     return errorResponse('unavailable', 502, lang);
   }
 
-  if (leaksPrompt(text, PROMPT_CANARY, SYSTEM_PROMPT_TEMPLATE)) {
+  if (leaksPrompt(text, PROMPT_CANARY, SYSTEM_PROMPT_TEMPLATE, PUBLIC_TEXT)) {
     return json({ reply: CANNED.leak[lang], lang });
   }
   const reply = sanitizeOutput(text, TRUSTED_LINKS, CONTACT_URL);

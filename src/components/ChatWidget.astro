@@ -50,6 +50,7 @@
       <div class="tt-msg tt-msg--bot tt-welcome">
         <div class="tt-msg-body"><p data-chat-welcome></p></div>
       </div>
+      <div class="tt-suggestions tt-welcome" data-chat-suggestions role="group" aria-label="Suggested questions"></div>
     </div>
 
     <p class="tt-typing" data-chat-typing hidden aria-hidden="true"></p>
@@ -211,6 +212,21 @@
     padding: 0.35rem 0.75rem; font: inherit; font-size: 0.85rem; cursor: pointer;
   }
   .tt-retry:focus-visible { outline: 3px solid var(--tt-gold); outline-offset: 2px; }
+
+  .tt-suggestions { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tt-suggestions[hidden] { display: none; }
+  .tt-chip {
+    font: inherit; font-size: 0.85rem; line-height: 1.3;
+    padding: 0.4rem 0.7rem;
+    border: 1.5px solid var(--tt-navy);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--tt-navy);
+    cursor: pointer;
+    text-align: left;
+  }
+  .tt-chip:hover { background: var(--tt-navy); color: #fff; }
+  .tt-chip:focus-visible { outline: 3px solid var(--tt-gold); outline-offset: 2px; }
 
   .tt-typing {
     margin: 0; padding: 0.35rem 1rem;
