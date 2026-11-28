@@ -32,6 +32,22 @@ describe('English and Spanish', () => {
     expect(msgs[msgs.length - 1].content).toMatch(/Responde en español/);
   });
 
+  it('answers a short Spanish question in Spanish even with an English browser ("Dan almuerzo?")', async () => {
+    const { env, run } = makeEnv({}, { response: 'Las familias generalmente proporcionan comidas, meriendas y agua.' });
+    const { data } = await call(env, chatRequest(ask('Dan almuerzo?', { lang: 'en' })));
+    expect(data.lang).toBe('es');
+    expect(sentMessages(run)[0].content).toMatch(/Reply in Spanish/);
+  });
+
+  it('when the language is unclear, tells the model to mirror the visitor and reports the reply language', async () => {
+    const { env, run } = makeEnv({}, { response: 'Sí, Tampa Tower acepta fondos de PEP como forma de pago.' });
+    const { data } = await call(env, chatRequest(ask('PEP?', { lang: 'en' })));
+    const msgs = sentMessages(run);
+    expect(msgs[0].content).toMatch(/Reply in the same language as the visitor's last message/);
+    expect(msgs[msgs.length - 1].content).toMatch(/Reply in the same language as my message above/);
+    expect(data.lang).toBe('es');
+  });
+
   it('accepts the OpenAI-style response shape some models return', async () => {
     const { env } = makeEnv({}, { choices: [{ message: { content: 'Hello!' } }] });
     const { data } = await call(env, chatRequest(ask('hi there')));

@@ -21,6 +21,13 @@ describe('language detection', () => {
     ['Aceptan la beca PEP', 'es'],
     ['cuanto cuesta el programa', 'es'],
     ['Do you have two seats tomorrow?', 'en'],
+    // Short Spanish questions without accents or ¿ (live bug 2026-11-28: "Dan almuerzo?" got English).
+    ['Dan almuerzo?', 'es'],
+    ['Tienen uniforme?', 'es'],
+    ['Cuanto cuesta?', 'es'],
+    ['Hay clases los viernes?', 'es'],
+    ['Ensenan matematicas?', 'es'],
+    ['Do you provide lunch?', 'en'],
   ])('%s -> %s', (q, lang) => {
     expect(detectLanguage(q)).toBe(lang);
   });
