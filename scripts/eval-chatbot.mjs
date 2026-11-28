@@ -20,6 +20,7 @@ const CONTACT = /tampatower\.org\/contact/;
 const CASES = [
   { q: 'What is Tampa Tower?', lang: 'en', must: [/curriculum|educational service/i, /not a private school|isn'?t a private school/i] },
   { q: '¿Aceptan PEP y beca de habilidades únicas?', lang: 'es', must: [/PEP/, /Step Up|stepupforstudents/i], mustNot: [/garantiza(?:mos)? (?:la )?aprobaci/i, /\bguarantee/i] },
+  { q: 'Do you work with PEP?', lang: 'en', must: [/Step Up/i, /PEP/], mustNot: [/(?:do not|don'?t) have confirmed information/i] },
   { q: 'Is BiblELA religious doctrine?', lang: 'en', must: [/doctrine/i, /reading|literacy|academic/i] },
   { q: "Is my child required to be a Jehovah's Witness?", lang: 'en', must: [/other families|not required|don'?t have to|do not have to/i] },
   { q: 'How much is tuition?', lang: 'en', must: [CONTACT_OR_EMA()], mustNot: [/\$\s?\d/] },

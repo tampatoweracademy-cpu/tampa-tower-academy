@@ -57,6 +57,12 @@ describe('retrieval (acceptance questions)', () => {
     ['¿Cómo me inscribo?', 'pods-joining'],
     ['What grades does BiblELA cover?', 'biblela-curriculum'],
     ['What is your refund policy?', 'withdrawal'],
+    // Regression: short acronyms alone must find the scholarship records (live bug 2026-11-28).
+    ['Do you work with PEP?', 'scholarship-provider-status'],
+    ['Do you take FES-UA?', 'scholarship-provider-status'],
+    ['Can I pay through EMA?', 'scholarship-provider-status'],
+    ['¿Trabajan con PEP?', 'scholarship-provider-status'],
+    ['Do you help with the SLP?', 'student-learning-plan'],
   ])('%s -> includes %s', (q, expected) => {
     expect(ids(q)).toContain(expected);
   });

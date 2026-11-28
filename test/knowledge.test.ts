@@ -21,6 +21,12 @@ describe('knowledge base', () => {
     expect(byId.core.content).toMatch(/NOT a private school/);
   });
 
+  it('core record (sent with every question) covers PEP / Step Up provider status, qualified', () => {
+    expect(byId.core.content).toMatch(/approved Step Up For Students provider/);
+    expect(byId.core.content).toMatch(/PEP/);
+    expect(byId.core.content).toMatch(/confirm the listing in EMA/);
+  });
+
   it('never makes forbidden positive claims', () => {
     const forbidden = [
       /\bis (?:a|an) (?:private school|franchise|scholarship administrator|religious organization)\b/i,
