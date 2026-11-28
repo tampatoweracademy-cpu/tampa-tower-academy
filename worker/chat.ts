@@ -5,7 +5,7 @@ import { CANNED, ERRORS } from './messages';
 import { buildModelMessages, PROMPT_CANARY } from './prompt';
 import { retrieve } from './retrieve';
 import { createSession, turnstileEnabled, turnstileMisconfigured, verifySession, verifyTurnstile } from './session';
-import { detectLanguage } from './text';
+import { detectLanguage, detectLanguageDetailed } from './text';
 import type { ChatMessage, Env, Lang } from './types';
 import { LIMITS, readBody, validateChatPayload } from './validate';
 
@@ -147,7 +147,10 @@ export async function handleChat(request: Request, env: Env): Promise<Response> 
   const { messages, session } = parsed.value;
 
   const question = messages[messages.length - 1].content;
-  const lang = detectLanguage(question, parsed.value.lang);
+  // `lang` is the best guess (used for fixed replies); when the question itself gave no clear
+  // signal, the model is told to mirror the visitor's language, and `lang` is re-read from its reply.
+  const detected = detectLanguageDetailed(question, parsed.value.lang);
+  let lang: Lang = detected.lang;
 
   // Human verification (Turnstile session) when configured.
   let limiterKey = `ip:${clientIp(request)}`;
@@ -189,13 +192,14 @@ export async function handleChat(request: Request, env: Env): Promise<Response> 
   try {
     const result = await withTimeout(
       env.AI.run(env.CHAT_MODEL, {
-        messages: buildModelMessages(records, lang, history),
+        messages: buildModelMessages(records, detected.confident ? lang : 'auto', history),
         max_tokens: MAX_OUTPUT_TOKENS,
         temperature: 0.2,
       }),
       AI_TIMEOUT_MS,
     );
     text = extractText(result);
+    if (!detected.confident) lang = detectLanguage(text, lang);
   } catch (err) {
     // Log only the failure type, never conversation content.
     console.error('chat: model call failed', { kb: KB_VERSION, error: err instanceof Error ? err.message.slice(0, 120) : 'unknown' });
