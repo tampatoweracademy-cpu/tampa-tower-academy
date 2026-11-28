@@ -35,12 +35,13 @@
     // (hostnames: tampatower.org, tampatoweracademy.workers.dev). Turnstile only turns on
     // once both secrets below also exist; leave this empty to disable it entirely.
     "TURNSTILE_SITE_KEY": "0x4AAAAAAGXghrDBXPBca3mT",
-    // Set to "true" once the Turnstile secrets exist, so a missing secret fails closed.
-    "REQUIRE_TURNSTILE": "false"
+    // Both Turnstile secrets are stored on the Worker, so a missing secret fails closed
+    // (chat disabled) instead of silently running without the human check.
+    "REQUIRE_TURNSTILE": "true"
   },
   // Secrets (never in this file): TURNSTILE_SECRET_KEY, SESSION_SIGNING_KEY
-  //   npx wrangler secret put TURNSTILE_SECRET_KEY
-  //   npx wrangler secret put SESSION_SIGNING_KEY
+  //   npx.cmd wrangler versions secret put TURNSTILE_SECRET_KEY --env=""
+  //   (see docs/CHATBOT.md > Turnstile for SESSION_SIGNING_KEY)
 
   "observability": { "enabled": true },
 

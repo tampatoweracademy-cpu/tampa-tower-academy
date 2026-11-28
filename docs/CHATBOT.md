@@ -128,13 +128,28 @@ the Cloudflare dashboard. Go to **Workers & Pages** and open the project that se
 1. Dashboard → **Turnstile → Add widget**. Hostnames: `www.tampatower.org`,
    `tampatower.org` (plus the staging `*.workers.dev` hostname for staging). Mode: *Managed*.
 2. Put the **site key** (public) in `wrangler.jsonc` → `vars.TURNSTILE_SITE_KEY`.
-3. Store the secrets (never in git):
-   ```bash
-   npx wrangler secret put TURNSTILE_SECRET_KEY
-   npx wrangler secret put SESSION_SIGNING_KEY   # any long random string, e.g. from a password manager
+3. Store the secrets (never in git). Sign in first with `npx.cmd wrangler login`.
+   ```powershell
+   npx.cmd wrangler versions secret put TURNSTILE_SECRET_KEY --env=""
+   node -e "process.stdout.write(require('crypto').randomBytes(32).toString('base64url'))" | npx.cmd wrangler versions secret put SESSION_SIGNING_KEY --env=""
    ```
 4. Set `vars.REQUIRE_TURNSTILE` to `"true"`, so a missing secret disables the chat (fail
    closed) instead of silently dropping the protection.
+
+**Current state (2026-11-28):** done. Widget "Tampa Tower chatbot" (Managed mode,
+hostnames `tampatower.org` and `tampatoweracademy.workers.dev`), both secrets stored,
+`REQUIRE_TURNSTILE` = `"true"`.
+
+Gotchas we hit:
+- **Use `versions secret put`, not `secret put`.** Git branch builds upload Worker versions
+  that aren't live, and plain `secret put` refuses to run then (it would also deploy).
+  `versions secret put` adds the secret without deploying, and later builds and the
+  production deploy carry it forward.
+- **Use `npx.cmd` / `npm.cmd` in PowerShell.** This PC's execution policy blocks the
+  `npx.ps1` / `npm.ps1` wrappers.
+- **Rotating the Turnstile secret:** Turnstile → widget → Edit → *Rotate Secret Key*
+  (at most once every 2 hours; the old key keeps working briefly), then store the new
+  value with the first command above.
 
 Without Turnstile the chat still works, protected by rate limits only.
 
