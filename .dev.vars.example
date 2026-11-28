@@ -1,0 +1,7 @@
+# Copy to .dev.vars for `npm run dev:worker`. .dev.vars is git-ignored.
+# These are Cloudflare's published Turnstile TEST keys (always pass); they are not real secrets.
+# Leave all three unset to run without Turnstile.
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+SESSION_SIGNING_KEY=local-dev-only-change-me-0123456789abcdef
+# The matching public test site key goes in wrangler vars for local dev:
+#   npx wrangler dev --var TURNSTILE_SITE_KEY:1x00000000000000000000AA

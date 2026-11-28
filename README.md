@@ -37,6 +37,17 @@ public/
   favicon.svg, robots.txt
 ```
 
+## AI assistant (chatbot)
+A bilingual Workers AI chatbot (floating button, lower right) answers from
+`chatbot/knowledge.json` through a same-origin `/api/chat` Worker endpoint.
+Setup, deployment, knowledge-base editing, costs and privacy:
+**[docs/CHATBOT.md](docs/CHATBOT.md)**.
+
+```bash
+npm test             # chatbot unit tests
+npm run dev:worker   # full site + /api/chat locally (needs `npx wrangler login`)
+```
+
 ## Editing content
 - Text lives directly in the `.astro` page files (plain HTML with a small
   frontmatter block at the top between `---` fences).
@@ -45,6 +56,11 @@ public/
 - Contact details are in `Footer.astro` and `src/pages/contact.astro`.
 
 ## Deploying to Cloudflare Pages
+
+> **Note:** with the chatbot, the site deploys as a Cloudflare **Worker with static
+> assets** (`wrangler.jsonc`), not a plain Pages project. See
+> [docs/CHATBOT.md → Deployment](docs/CHATBOT.md#deployment). The original Pages steps
+> are kept below for reference.
 1. Push this repo to GitHub.
 2. In Cloudflare dashboard → **Workers & Pages → Create → Pages → Connect to Git**.
 3. Pick the repo. Build settings:

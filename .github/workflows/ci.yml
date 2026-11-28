@@ -1,0 +1,28 @@
+# Runs tests and a production build on every pull request and push to main.
+# It never deploys and uses no secrets; Cloudflare's Git integration (Workers
+# Builds) deploys main. See docs/CHATBOT.md > Deployment.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run typecheck
+      - run: npm run build
+      # Confirms wrangler.jsonc is valid and the Worker bundles, without deploying.
+      - run: npx wrangler deploy --dry-run --env="" --outdir .wrangler/dry-run

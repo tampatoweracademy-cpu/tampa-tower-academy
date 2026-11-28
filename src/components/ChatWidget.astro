@@ -1,0 +1,292 @@
+---
+// Floating Tampa Tower AI assistant. Talks only to the same-origin /api/chat
+// endpoint (worker/). Hidden until its script runs, so visitors without
+// JavaScript see the site exactly as before.
+---
+
+<div id="tt-chat" class="tt-chat" hidden>
+  <button
+    type="button"
+    class="tt-launcher"
+    data-chat-launcher
+    aria-expanded="false"
+    aria-controls="tt-chat-panel"
+    aria-label="Open the Tampa Tower assistant"
+  >
+    <svg class="tt-ico-open" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12Z" />
+      <path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="2.6" />
+    </svg>
+    <svg class="tt-ico-close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false">
+      <path d="M6 6l12 12M18 6 6 18" />
+    </svg>
+  </button>
+
+  <section
+    id="tt-chat-panel"
+    class="tt-panel"
+    data-chat-panel
+    role="dialog"
+    aria-modal="false"
+    aria-labelledby="tt-chat-title"
+    aria-describedby="tt-chat-privacy"
+    hidden
+  >
+    <header class="tt-head">
+      <img src="/images/logo-dark.png" alt="" width="34" height="35" class="tt-head-logo" />
+      <div class="tt-head-text">
+        <h2 id="tt-chat-title" data-chat-title>Tampa Tower Assistant</h2>
+        <p data-chat-subtitle>Answers in English or Spanish</p>
+      </div>
+      <button type="button" class="tt-textbtn" data-chat-clear>Clear chat</button>
+      <button type="button" class="tt-iconbtn" data-chat-close aria-label="Close the assistant">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false">
+          <path d="M6 6l12 12M18 6 6 18" />
+        </svg>
+      </button>
+    </header>
+
+    <div class="tt-log" data-chat-log role="log" aria-label="Conversation" tabindex="0">
+      <div class="tt-msg tt-msg--bot tt-welcome">
+        <div class="tt-msg-body"><p data-chat-welcome></p></div>
+      </div>
+    </div>
+
+    <p class="tt-typing" data-chat-typing hidden aria-hidden="true"></p>
+    <p class="tt-sr-only" data-chat-status role="status" aria-live="polite"></p>
+    <div class="tt-turnstile" data-chat-turnstile></div>
+
+    <form class="tt-form" data-chat-form>
+      <label for="tt-chat-input" class="tt-sr-only" data-chat-input-label>Your question</label>
+      <textarea
+        id="tt-chat-input"
+        data-chat-input
+        rows="2"
+        maxlength="500"
+        autocomplete="off"
+        aria-describedby="tt-chat-counter"
+      ></textarea>
+      <button type="submit" class="tt-send" data-chat-send>
+        <span data-chat-send-label>Send</span>
+      </button>
+    </form>
+
+    <footer class="tt-foot">
+      <span id="tt-chat-counter" class="tt-counter" data-chat-counter></span>
+      <p id="tt-chat-privacy" data-chat-privacy></p>
+      <a href="/contact/" data-chat-contact>Contact Tampa Tower</a>
+    </footer>
+  </section>
+</div>
+
+<script>
+  import '../chatbot/widget.ts';
+</script>
+
+<style is:global>
+  /* Global (not scoped) because message bubbles are created by script.
+     Every selector is prefixed with .tt- to avoid touching the rest of the site. */
+  .tt-chat {
+    --tt-navy: var(--navy, #1c3d5a);
+    --tt-navy-dark: var(--navy-dark, #12293e);
+    --tt-gold: var(--gold, #c6a15b);
+    --tt-gold-light: var(--gold-light, #e2c98a);
+    --tt-cream: var(--cream, #f7f5ef);
+    --tt-ink: var(--ink, #1a1c20);
+    --tt-muted: var(--muted, #55606b);
+    --tt-line: var(--line, #e2ddd0);
+    font-family: var(--font-sans, system-ui, sans-serif);
+  }
+  .tt-chat[hidden], .tt-panel[hidden], .tt-typing[hidden] { display: none !important; }
+
+  .tt-sr-only {
+    position: absolute !important;
+    width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  .tt-launcher {
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 1000;
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    border: 2px solid var(--tt-gold);
+    background: var(--tt-navy-dark);
+    color: var(--tt-gold-light);
+    display: grid; place-items: center;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(13, 31, 47, 0.35);
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  .tt-launcher:hover { background: var(--tt-navy); transform: translateY(-2px); }
+  .tt-launcher:focus-visible { outline: 3px solid var(--tt-gold); outline-offset: 3px; }
+  .tt-launcher .tt-ico-close { display: none; }
+  .tt-open .tt-launcher .tt-ico-open { display: none; }
+  .tt-open .tt-launcher .tt-ico-close { display: block; }
+
+  .tt-panel {
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 72px);
+    z-index: 1000;
+    width: min(390px, calc(100vw - 2rem));
+    height: min(620px, calc(100vh - 7rem));
+    height: min(620px, calc(100dvh - 7rem));
+    display: flex;
+    flex-direction: column;
+    padding: 0; /* the site's global `section` rule adds vertical padding */
+    background: #fff;
+    color: var(--tt-ink);
+    border: 1px solid var(--tt-line);
+    border-radius: 14px;
+    box-shadow: 0 16px 48px rgba(13, 31, 47, 0.28);
+    overflow: hidden;
+  }
+
+  .tt-head {
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.7rem 0.75rem 0.7rem 0.9rem;
+    background: var(--tt-navy-dark);
+    color: #fff;
+  }
+  .tt-head-logo { flex: none; }
+  .tt-head-text { flex: 1; min-width: 0; }
+  .tt-head h2 { text-wrap: wrap; }
+  .tt-head h2 {
+    margin: 0;
+    font-family: var(--font-serif, Georgia, serif);
+    font-size: 1.05rem;
+    line-height: 1.2;
+    color: #fff;
+  }
+  .tt-head p { margin: 0; font-size: 0.78rem; color: var(--tt-gold-light); }
+  .tt-textbtn, .tt-iconbtn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: #fff;
+    border-radius: 8px;
+    cursor: pointer;
+    font: inherit;
+  }
+  .tt-textbtn { font-size: 0.78rem; padding: 0.35rem 0.55rem; white-space: nowrap; }
+  .tt-iconbtn { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; }
+  .tt-textbtn:hover, .tt-iconbtn:hover { background: rgba(255, 255, 255, 0.12); }
+  .tt-textbtn:focus-visible, .tt-iconbtn:focus-visible { outline: 3px solid var(--tt-gold); outline-offset: 2px; }
+
+  .tt-log {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem 0.9rem;
+    display: flex; flex-direction: column; gap: 0.7rem;
+    background: var(--tt-cream);
+    overscroll-behavior: contain;
+  }
+  .tt-log:focus-visible { outline: 3px solid var(--tt-gold); outline-offset: -3px; }
+
+  .tt-msg { max-width: 88%; font-size: 0.95rem; line-height: 1.5; }
+  .tt-msg-body {
+    padding: 0.6rem 0.8rem;
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+  }
+  .tt-msg-body p { margin: 0; }
+  .tt-msg-body p + p, .tt-msg-body p + ul, .tt-msg-body ul + p { margin-top: 0.5rem; }
+  .tt-msg-body ul { margin: 0; padding-left: 1.2rem; }
+  .tt-msg-body a { color: var(--tt-navy); font-weight: 600; text-decoration: underline; }
+  .tt-msg--bot { align-self: flex-start; }
+  .tt-msg--bot .tt-msg-body { background: #fff; border: 1px solid var(--tt-line); border-bottom-left-radius: 4px; }
+  .tt-msg--user { align-self: flex-end; }
+  .tt-msg--user .tt-msg-body { background: var(--tt-navy); color: #fff; border-bottom-right-radius: 4px; white-space: pre-wrap; }
+  .tt-msg--error {
+    align-self: stretch; max-width: none;
+    background: #fdf0ee; border: 1px solid #e7b4ab; color: #7a1d12;
+    border-radius: 10px; padding: 0.6rem 0.8rem;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem;
+  }
+  .tt-msg--error p { margin: 0; flex: 1 1 12rem; }
+  .tt-retry {
+    background: #7a1d12; color: #fff; border: 0; border-radius: 8px;
+    padding: 0.35rem 0.75rem; font: inherit; font-size: 0.85rem; cursor: pointer;
+  }
+  .tt-retry:focus-visible { outline: 3px solid var(--tt-gold); outline-offset: 2px; }
+
+  .tt-typing {
+    margin: 0; padding: 0.35rem 1rem;
+    font-size: 0.82rem; color: var(--tt-muted); background: var(--tt-cream);
+  }
+  .tt-typing::after { content: ' ●●●'; letter-spacing: 2px; animation: tt-pulse 1.2s infinite ease-in-out; }
+  @keyframes tt-pulse { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+
+  .tt-turnstile:empty { display: none; }
+  .tt-turnstile { padding: 0.4rem 0.75rem 0; }
+
+  .tt-form {
+    display: flex; gap: 0.5rem; align-items: flex-end;
+    padding: 0.65rem 0.75rem 0.4rem;
+    border-top: 1px solid var(--tt-line);
+    background: #fff;
+  }
+  .tt-form textarea {
+    flex: 1;
+    resize: none;
+    min-height: 2.75rem;
+    max-height: 8rem;
+    padding: 0.55rem 0.7rem;
+    border: 1.5px solid #8a96a3;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 16px; /* prevents iOS zoom on focus */
+    color: var(--tt-ink);
+    background: #fff;
+  }
+  .tt-form textarea:focus-visible { outline: 3px solid var(--tt-gold); outline-offset: 1px; border-color: var(--tt-navy); }
+  .tt-send {
+    flex: none;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border: 0;
+    border-radius: 10px;
+    background: var(--tt-gold);
+    color: var(--navy-deep, #0d1f2f);
+    font: inherit; font-weight: 700;
+    cursor: pointer;
+  }
+  .tt-send:hover { background: var(--tt-gold-light); }
+  .tt-send:focus-visible { outline: 3px solid var(--tt-navy-dark); outline-offset: 2px; }
+  .tt-send:disabled { opacity: 0.6; cursor: progress; }
+
+  .tt-foot {
+    padding: 0.2rem 0.85rem 0.7rem;
+    background: #fff;
+    font-size: 0.74rem;
+    color: var(--tt-muted);
+    line-height: 1.4;
+  }
+  .tt-foot p { margin: 0.25rem 0; }
+  .tt-foot a { color: var(--tt-navy); font-weight: 700; }
+  .tt-counter { display: block; text-align: right; }
+  .tt-counter.tt-warn { color: #7a1d12; font-weight: 600; }
+
+  /* Phones: the panel fills the screen; the header close button replaces the launcher. */
+  @media (max-width: 480px) {
+    .tt-panel {
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 0;
+      border: 0;
+    }
+    .tt-open .tt-launcher { display: none; }
+    .tt-msg { max-width: 92%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tt-launcher { transition: none; }
+    .tt-launcher:hover { transform: none; }
+    .tt-typing::after { animation: none; }
+  }
+
+  @media print { .tt-chat { display: none !important; } }
+</style>

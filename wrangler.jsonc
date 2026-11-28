@@ -1,0 +1,68 @@
+// Cloudflare Worker for www.tampatower.org: serves the static Astro build from
+// ./dist and the chatbot API at /api/*. See docs/CHATBOT.md.
+//
+// BEFORE THE FIRST DEPLOY: "name" must match the existing Worker in the
+// Cloudflare dashboard (Workers & Pages), or a new Worker is created instead.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tampa-tower-academy",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Only API requests run the Worker; every page and image is served directly.
+    "run_worker_first": ["/api/*"]
+  },
+
+  // Workers AI, server-side only. The browser never sees a token or key.
+  "ai": { "binding": "AI" },
+
+  // namespace_id values must be unique positive integers within the account.
+  "ratelimits": [
+    // Per visitor (chat session or IP): 8 messages per minute.
+    { "name": "CHAT_RATE_LIMITER", "namespace_id": "41001", "simple": { "limit": 8, "period": 60 } },
+    // Whole site: at most 40 model calls per minute (cost ceiling).
+    { "name": "CHAT_GLOBAL_LIMITER", "namespace_id": "41002", "simple": { "limit": 40, "period": 60 } }
+  ],
+
+  "vars": {
+    "CHAT_MODEL": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "CHAT_ENABLED": "true",
+    "ALLOWED_ORIGINS": "https://www.tampatower.org,https://tampatower.org",
+    // Public Turnstile site key (not a secret) for the "Tampa Tower chatbot" widget
+    // (hostnames: tampatower.org, tampatoweracademy.workers.dev). Turnstile only turns on
+    // once both secrets below also exist; leave this empty to disable it entirely.
+    "TURNSTILE_SITE_KEY": "0x4AAAAAAGXghrDBXPBca3mT",
+    // Both Turnstile secrets are stored on the Worker, so a missing secret fails closed
+    // (chat disabled) instead of silently running without the human check.
+    "REQUIRE_TURNSTILE": "true"
+  },
+  // Secrets (never in this file): TURNSTILE_SECRET_KEY, SESSION_SIGNING_KEY
+  //   npx.cmd wrangler versions secret put TURNSTILE_SECRET_KEY --env=""
+  //   (see docs/CHATBOT.md > Turnstile for SESSION_SIGNING_KEY)
+
+  "observability": { "enabled": true },
+
+  "env": {
+    // Review environment: npx wrangler deploy --env staging
+    // Served on <name>-staging.<account>.workers.dev; not on the real domain.
+    "staging": {
+      "name": "tampa-tower-academy-staging",
+      "workers_dev": true,
+      "ai": { "binding": "AI" },
+      "ratelimits": [
+        { "name": "CHAT_RATE_LIMITER", "namespace_id": "41011", "simple": { "limit": 8, "period": 60 } },
+        { "name": "CHAT_GLOBAL_LIMITER", "namespace_id": "41012", "simple": { "limit": 20, "period": 60 } }
+      ],
+      "vars": {
+        "CHAT_MODEL": "@cf/meta/llama-4-scout-17b-16e-instruct",
+        "CHAT_ENABLED": "true",
+        "ALLOWED_ORIGINS": "",
+        "TURNSTILE_SITE_KEY": "0x4AAAAAAGXghrDBXPBca3mT",
+        "REQUIRE_TURNSTILE": "false"
+      }
+    }
+  }
+}

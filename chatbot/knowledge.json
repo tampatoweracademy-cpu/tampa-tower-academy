@@ -1,0 +1,455 @@
+{
+  "$comment": "Tampa Tower chatbot knowledge base. Source of truth for every company fact the assistant may state. Edit, then run `npm run chatbot:build` (or any build/test). Only records with publish=true are compiled into the Worker. See docs/CHATBOT.md > Maintaining the knowledge base.",
+  "version": "2026-11-28.1",
+  "contact_url": "https://www.tampatower.org/contact/",
+  "trusted_links": [
+    { "url": "https://www.tampatower.org/", "label": "Tampa Tower home page" },
+    { "url": "https://www.tampatower.org/contact/", "label": "Tampa Tower contact page" },
+    { "url": "https://www.tampatower.org/programs/", "label": "Tampa Tower program page" },
+    { "url": "https://www.tampatower.org/curriculum/", "label": "Tampa Tower curriculum page" },
+    { "url": "https://www.tampatower.org/about/", "label": "About Tampa Tower" },
+    { "url": "https://forms.gle/GSf12Znbd63fsDfk7", "label": "Tampa Tower Get Started form" },
+    { "url": "https://www.stepupforstudents.org/", "label": "Step Up For Students (official scholarship information)" },
+    { "url": "https://ema.stepupforstudents.org/", "label": "Step Up For Students EMA (education market assistant)" },
+    { "url": "https://www.fldoe.org/", "label": "Florida Department of Education" }
+  ],
+  "statuses": {
+    "owner_confirmed": "Reported by the owner in the intake questionnaire or published on tampatower.org. Owner-reported, not independently audited.",
+    "conditional": "Possible or available only under conditions; the content itself must carry the conditional wording.",
+    "external_verification_required": "Depends on an outside party (for example Step Up For Students). Publish only with qualified wording and re-check whenever official handbooks change.",
+    "unknown": "No verified answer. The record exists only to steer the assistant to the contact page."
+  },
+  "records": [
+    {
+      "id": "core",
+      "title": "Who Tampa Tower is (always included)",
+      "always": true,
+      "status": "owner_confirmed",
+      "publish": true,
+      "last_reviewed": "2026-11-28",
+      "sources": ["owner-intake:Q1-7", "https://www.tampatower.org/"],
+      "keywords": ["tampa tower", "who are you", "what is", "que es", "quienes son"],
+      "content": "Tampa Tower (Tampa Tower LLC) is a curriculum and educational service provider for homeschooling families, NOT a private school. Any description of what Tampa Tower is must say that it is not a private school. On its website it describes its offering as a Bible-based K-8 Home Education Instructional Program (HEIP) that combines its proprietary Bible-based English Language Arts curriculum, BiblELA, aligned with Florida B.E.S.T. standards, with guided instruction, assessments, practice, feedback and academic support. Parents keep legal responsibility for directing their child's education. In-person services are in the Tampa Bay area; curriculum and online services are offered throughout Florida, subject to availability. For prices, schedules, availability or anything personal, visitors should use the contact page: https://www.tampatower.org/contact/ (email support@tampatower.org, phone (813) 406-0306)."
+    },
+    {
+      "id": "mission-services",
+      "title": "Mission and services",
+      "status": "owner_confirmed",
+      "publish": true,
+      "last_reviewed": "2026-11-28",
+      "sources": ["owner-intake:Q1-7"],
+      "keywords": ["mission", "mision", "services", "servicios", "what do you offer", "que ofrecen", "offer", "ofrecen", "why choose", "por que elegir", "difference", "diferencia", "features"],
+      "content": "Mission: to empower homeschooling families through high-quality Bible-based curriculum and personalized educational services that promote academic excellence, character development and independent learning. Services include curriculum, personalized instruction, academic assessments, progress monitoring and educational guidance. Tampa Tower also supports independent learning pods across Florida without owning or operating them. Distinctive features: Bible accounts integrated into academics, Florida B.E.S.T. alignment, personalized learning, small groups, character development, flexible delivery, eligible scholarship purchasing, parent support, positive friendships and independent learning. Tampa Tower does not guarantee affordability or academic outcomes."
+    },
+    {
+      "id": "heip-program",
+      "title": "Home Education Instructional Program and learning options",
+      "status": "owner_confirmed",
+      "publish": true,
+      "last_reviewed": "2026-11-28",
+      "sources": ["https://www.tampatower.org/programs/", "https://www.tampatower.org/about/"],
+      "keywords": ["program", "programa", "heip", "home education instructional program", "instructional program", "parent led", "parent-led", "instructor guided", "instructor-guided", "guiada", "instructor", "homeschool", "home school", "educacion en el hogar"],
+      "content": "Tampa Tower's Home Education Instructional Program combines the BiblELA curriculum with guided instruction, assessments, practice, feedback and academic support. Families can choose parent-led learning (Tampa Tower provides the curriculum, structure and ongoing support) or instructor-guided learning (an instructor teaches and supports the student using the Tampa Tower curriculum). Detailed program information about grade levels, instructional options and resources is still being finalized on the website. For specifics, visitors should contact Tampa Tower: https://www.tampatower.org/contact/"
+    },
+    {
+      "id": "tuition-fees",
+      "title": "Tuition, fees and pricing",
+      "status": "owner_confirmed",
+      "publish": true,
+      "last_reviewed": "2026-11-28",
+      "sources": ["https://www.tampatower.org/programs/", "owner-intake:Q36-44"],
+      "keywords": ["tuition", "matricula", "colegiatura", "price", "prices", "precio", "precios", "cost", "costs", "costo", "cuesta", "cuanto", "how much", "fee", "fees", "cuota", "tarifa", "pay", "pagar", "pricing", "registration fee", "application fee", "inscripcion"],
+      "content": "Tampa Tower's Home Education Instructional Program has program tuition, which covers the BiblELA curriculum together with the instructional services, assessments, practice, feedback and academic support included in the selected program offering. There are no application or registration fees. There is no separate fee to take part in the learning pod/co-op. Curriculum licensing and contracted educational services are charged separately. Eligible PEP families may use available Step Up For Students scholarship funds toward approved program tuition; applicable pricing is listed through EMA / Find Providers. The assistant has no confirmed price amounts, so for exact pricing visitors should check EMA or contact Tampa Tower: https://www.tampatower.org/contact/"
+    },
+    {
+      "id": "bible-approach",
+      "title": "Bible-based approach (no doctrine)",
+      "status": "owner_confirmed",
+      "publish": true,
+      "last_reviewed": "2026-11-28",
+      "sources": ["owner-intake:Q8-13"],
+      "keywords": ["bible", "biblia", "biblical", "biblico", "religious", "religion", "religiosa", "doctrine", "doctrina", "faith", "fe", "spiritual", "espiritual", "christian", "cristiano", "new world translation", "watchtower", "sources", "fuentes"],
+      "content": "Bible accounts are used as reading material to build literacy, vocabulary, comprehension, writing and critical thinking. The curriculum does not teach religious doctrine. Sources used include the New World Translation, JW.org, Watchtower ONLINE LIBRARY, Florida B.E.S.T. Standards, CPALMS, FloridaStudents.org, original educational materials and evidence-based educational research. Referencing these sources does not imply their endorsement or permission to reproduce third-party content. Tampa Tower is not a religious organization."
+    },
+    {
+      "id": "jw-affiliation",
+      "title": "Jehovah's Witnesses: who can join, and affiliation",
+      "status": "owner_confirmed",
+      "publish": true,
+      "last_reviewed": "2026-11-28",
+      "sources": ["owner-intake:Q8-13"],
+      "keywords": ["jehovah", "jehova", "witness", "witnesses", "testigo", "testigos", "jw", "jw org", "required", "requisito", "tengo que ser", "have to be", "must be", "other families", "otras familias", "non witness", "affiliated", "afiliado", "endorsed", "respaldado"],
+      "content": "Resources are developed with Jehovah's Witness families in mind, but Tampa Tower's curriculum and educational services are available to other families too. Independent learning pods set their own participation policies, subject to law. Tampa Tower is independently owned and is not officially affiliated with, sponsored by or endorsed by Jehovah's Witnesses or their legal entities, including JW.org."
+    },
+    {
+      "id": "holidays-celebrations",
+      "title": "Holidays, birthdays and celebrations",
+      "status": "owner_confirmed",
+      "publish": true,
+      "last_reviewed": "2026-11-28",
+      "sources": ["owner-intake:Q8-13"],
+      "keywords": ["holiday", "holidays", "christmas", "navidad", "birthday", "birthdays", "cumpleanos", "celebration", "celebrations", "celebracion", "fiestas", "pledge", "patriotic", "patriotico", "halloween", "easter"],
+      "content": "Tampa Tower does not organize or promote religious holidays, birthdays or patriotic celebrations. These topics may be discussed objectively when academically relevant, without requiring anyone to participate. Independent learning pods set their own activity policies."
+    },
+    {
+      "id": "values-character",
+      "title": "Values and character development",
+      "status": "owner_confirmed",
+      "publish": true,
+      "last_reviewed": "2026-11-28",
+      "sources": ["owner-intake:Q8-13"],
+      "keywords": ["values", "valores", "character", "caracter", "morals", "moral", "honesty", "honestidad", "kindness", "bondad", "respect", "respeto"],
+      "content": "Values emphasized: honesty, integrity, respect, kindness, compassion, responsibility, self-control, patience, perseverance, humility, cooperation, gratitude, self-discipline, independent thinking, peacefulness, forgiveness, empathy and generosity. Participation, effort, habits and character are evaluated separately from academic mastery."
+    },
+    {
+      "id": "biblela-curriculum",
+      "title": "BiblELA curriculum",
+      "status": "owner_confirmed",
+      "publish": true,
+      "last_reviewed": "2026-11-28",
+      "sources": ["owner-intake:Q14-20", "https://www.tampatower.org/curriculum/"],
+      "keywords": ["biblela", "bibl ela", "curriculum", "curriculo", "plan de estudios", "ela", "english language arts", "artes del lenguaje", "reading", "lectura", "grades", "grados", "kindergarten", "k 8", "k-8", "science curriculum", "ciencias", "gods abcs", "god's abcs"],
+      "content": "BiblELA is Tampa Tower's proprietary curriculum brand (it is not called God's ABCs). It is a Bible-based English Language Arts curriculum for kindergarten through eighth grade. The owner reports that all nine grade levels (K-8) are completed and available; specific materials should be confirmed with Tampa Tower before relying on delivery. An original science curriculum is planned for the future but is not currently promised. The recommended use is four days a week, year-round flexible, with thematic Bible accounts and progressive daily lessons."
+    },
+    {
+      "id": "biblela-skills",
+      "title": "BiblELA skills taught",
+      "status": "owner_confirmed",
+      "publish": true,
+      "last_reviewed": "2026-11-28",
+      "sources": ["owner-intake:Q14-20"],
+      "keywords": ["skills", "habilidades", "phonics", "fonetica", "phonemic", "decoding", "fluency", "fluidez", "vocabulary", "vocabulario", "comprehension", "comprension", "grammar", "gramatica", "writing", "escritura", "handwriting", "caligrafia", "cursive", "cursiva", "research", "investigacion"],
+      "content": "Grade-appropriate skills include phonological and phonemic awareness, phonics, decoding, fluency, high-frequency words, vocabulary, comprehension, literary and informational analysis, critical thinking, figurative language, handwriting, grammar, narrative/informational/opinion/argumentative writing, research, oral communication, the writing process, independent study, assessments and cross-curricular connections."
+    },
+    {
+      "id": "biblela-resources-methods",
+      "title": "BiblELA resources and teaching methods",
+      "status": "owner_confirmed",
+      "publish": true,
+      "last_reviewed": "2026-11-28",
+      "sources": ["owner-intake:Q14-20"],
+      "keywords": ["resources", "recursos", "materials", "materiales", "worktext", "worktexts", "worksheets", "lesson plans", "planes de leccion", "answer key", "teacher guide", "methods", "metodos", "teaching method", "metodologia", "multisensory", "songs", "canciones", "digital workbook"],
+      "content": "Resources include student worktexts, Bible-based passages, worksheets, illustrations, poems, rhymes, songs, hands-on projects, reviews, lesson plans, curriculum maps, teacher scripts, answer keys, rubrics, benchmark references, differentiation, daily and unit assessments, progress tools, self-assessments, printables, videos, audio and interactive digital activities. Digital workbooks are not an included resource. Methods include explicit, systematic, sequential instruction; gradual release; guided and independent practice; mastery; differentiation and skill grouping; individualized pace; scaffolding and targeted intervention; multisensory and play-based learning; projects and inquiry; Socratic questioning; collaboration; formative assessment and feedback; spiral review; retrieval practice; and metacognition."
+    },
+    {
+      "id": "standards-accreditation",
+      "title": "Florida B.E.S.T. alignment and accreditation",
+      "status": "owner_confirmed",
+      "publish": true,
+      "last_reviewed": "2026-11-28",
+      "sources": ["owner-intake:Q14-20", "owner-intake:J"],
+      "keywords": ["best standards", "b e s t", "florida best", "standards", "estandares", "aligned", "alineado", "accredited", "accreditation", "acreditado", "acreditacion", "certified", "certificado", "doe", "department of education", "departamento de educacion", "diploma", "official", "oficial"],
+      "content": "BiblELA is designed for applicable Florida B.E.S.T. grade-level ELA benchmarks: objectives, benchmark identification, curriculum mapping, aligned activities and assessments, vertical alignment, ongoing review and individual benchmark tracking. Standards alignment is not accreditation. Tampa Tower has no verified accreditation, is not certified by the state, and does not claim independently verified complete coverage of the standards. Tampa Tower does not issue diplomas. Tampa Tower is not affiliated with the Florida Department of Education in any way."
+    },
+    {
+      "id": "delivery-options",
+      "title": "Delivery options (in person, online, hybrid)",
+      "status": "conditional",
+      "publish": true,
+      "last_reviewed": "2026-11-28",
+      "sources": ["owner-intake:Q21-26"],
+      "keywords": ["online", "en linea", "virtual", "in person", "presencial", "en persona", "hybrid", "hibrido", "small group", "grupo pequeno", "individual", "one on one", "tutoring", "tutoria", "where", "donde", "location", "ubicacion", "statewide", "outside tampa", "fuera de tampa", "orlando", "miami", "jacksonville"],
+      "content": "Possible delivery options, subject to availability: independent homeschooling, in-person in the Tampa Bay area, live online, hybrid, individual and small-group instruction, independent learning pods, parent-guided support, educator partnerships and supervised self-directed learning. Curriculum and online services are offered throughout Florida, subject to availability. No specific public address or location has been verified for the assistant; visitors should contact Tampa Tower for current options: https://www.tampatower.org/contact/"
+    },
+    {
+      "id": "other-subjects-platforms",
+      "title": "Other subjects and learning platforms",
+      "status": "conditional",
+      "publish": true,
+      "last_reviewed": "2026-11-28",
+      "sources": ["owner-intake:Q21-26"],
+      "keywords": ["math", "matematicas", "science", "ciencias", "social studies", "estudios sociales", "subjects", "materias", "asignaturas", "ixl", "reading com", "freckle", "scratch", "khan", "khan academy", "coding", "programacion", "stem", "music", "musica", "art", "arte", "spanish class", "clase de espanol", "pe", "educacion fisica", "platforms", "plataformas", "apps", "subscriptions", "suscripciones"],
+      "content": "Third-party programs may support mathematics, science, social studies, technology, financial literacy, business, entrepreneurship, PE, life skills, STEM and coding. Original Tampa Tower curriculum also supports English language development and music. Spanish and visual arts are not currently separate subjects. Platforms used or recommended include IXL, Reading.com, Freckle, Scratch, FloridaStudents.org, CPALMS, QuickBooks educational resources, YouTube educational resources and AI tutors. Khan Academy and Khan Academy Kids are recommended but not necessarily used. Code.org and Typing.com are not currently used. None of this implies an official partnership with any platform. Selected subscriptions may be included or purchased separately, subject to each platform's terms."
+    },
+    {
+      "id": "formats-licensing",
+      "title": "Curriculum formats and licensing",
+      "status": "conditional",
+      "publish": true,
+      "last_reviewed": "2026-11-28",
+      "sources": ["owner-intake:Q21-26"],
+      "keywords": ["pdf", "printed", "impreso", "download", "descargar", "format", "formato", "license", "licencia", "licensing", "siblings", "hermanos", "share", "compartir", "print", "imprimir", "resale", "revender", "shipping", "envio", "buy curriculum", "comprar"],
+      "content": "Possible formats: printed worktexts, downloadable PDFs, teacher and parent guides, individual lessons, complete grade-level curriculum, video, audio, interactive activities, assessment packages, customized materials and educator licensing. General licensing approach: Tampa Tower owns its original content; single-family licensing, eligible sibling reuse within the same household, authorized personal printing, educator and pod licenses, no unauthorized sharing or resale, and special licensing on request. Exact license terms, shipping and third-party rights are not confirmed; visitors should contact Tampa Tower: https://www.tampatower.org/contact/"
+    },
+    {
+      "id": "placement-assessment",
+      "title": "Placement and assessments",
+      "status": "owner_confirmed",
+      "publish": true,
+      "last_reviewed": "2026-11-28",
+      "sources": ["owner-intake:Q27-30"],
+      "keywords": ["placement", "ubicacion de nivel", "level", "nivel", "assessment", "assessments", "evaluacion", "evaluaciones", "diagnostic", "diagnostico", "test", "tests", "examen", "progress report", "reporte", "report card", "boletin", "quarterly", "trimestral", "portfolio", "portafolio"],
+      "content": "Placement may use an initial assessment, grade-level reference, skill placement, available records, parent consultation, educator observation, foundational reading and writing assessments, math diagnostics, learning-gap identification and an individualized plan; students may work at different levels in different subjects. Ongoing assessment may include daily checks, weekly reviews, end-of-unit assessments, periodic diagnostics, benchmark tracking, portfolios, platform reports, rubrics, self-assessment, quarterly reports (about every nine instructional weeks), conferences and an annual summary. Internal Tampa Tower reports do not automatically satisfy official annual evaluations or scholarship assessment requirements."
+    },
+    {
+      "id": "grading-homework",
+      "title": "Grading and homework",
+      "status": "owner_confirmed",
+      "publish": true,
+      "last_reviewed": "2026-11-28",
+      "sources": ["owner-intake:Q27-30"],
+      "keywords": ["grades", "grading", "calificaciones", "notas", "homework", "tarea", "tareas", "retake", "rubric", "rubrica", "screen time"],
+      "content": "Grading may include letter grades, percentages, mastery levels, developmental levels, standards-based grades, growth, retakes after instruction, corrections and descriptive feedback, using grade-appropriate methods. Participation, effort, habits and character are evaluated separately from academic mastery, and parents may access records. Homework is age-appropriate and may include daily reading, foundational reading, math, writing, platform tasks, unfinished work, intervention or enrichment, with parents supervising without doing the work, and some screen-free activities. No fixed homework minutes or grading scale is confirmed."
+    },
+    {
+      "id": "ai-technology",
+      "title": "Technology and AI use with students",
+      "status": "conditional",
+      "publish": true,
+      "last_reviewed": "2026-11-28",
+      "sources": ["owner-intake:Q31-35"],
+      "keywords": ["ai", "artificial intelligence", "inteligencia artificial", "ia", "chatgpt", "ai tutor", "tutor", "technology", "tecnologia", "computer", "computadora", "screen", "pantalla", "device", "dispositivo", "internet safety"],
+      "content": "Technology supplements teaching rather than replacing it. Possible uses: personalized digital learning, guided AI tutoring that helps students think rather than giving direct answers, adult supervision, parent information and approval, academic integrity, fact-checking, privacy, balanced screen time, digital literacy, research for older students, human review and age-appropriate platform restrictions. Tampa Tower does not promise any particular AI platform or child account arrangement."
+    },
+    {
+      "id": "accommodations",
+      "title": "Learning differences and accommodations (no diagnosis)",
+      "status": "conditional",
+      "publish": true,
+      "last_reviewed": "2026-11-28",
+      "sources": ["owner-intake:Q31-35"],
+      "keywords": ["dyslexia", "dislexia", "adhd", "tdah", "autism", "autismo", "special needs", "necesidades especiales", "learning disability", "discapacidad", "accommodation", "accommodations", "adaptaciones", "diagnose", "diagnosis", "diagnostico", "diagnosticar", "therapy", "terapia", "iep", "gifted", "dotado", "struggling reader", "extended time"],
+      "content": "Tampa Tower does not diagnose conditions (such as dyslexia or ADHD) and does not offer medical treatment, psychological treatment or specialized therapy. Educational support and accommodations may include individualized pace, reading and writing support, attention and memory strategies, executive-functioning support, multisensory instruction, simplified directions, extended time, reduced distractions, movement or sensory breaks, text-to-speech or speech-to-text, alternative responses consistent with the learning objectives, Spanish assistance, advanced enrichment, parent collaboration, and collaboration with outside professionals when the parent authorizes it. For a diagnosis, families should consult a qualified professional."
+    },
+    {
+      "id": "language-spanish",
+      "title": "Language of instruction and Spanish support",
+      "status": "conditional",
+      "publish": true,
+      "last_reviewed": "2026-11-28",
+      "sources": ["owner-intake:Q31-35"],
+      "keywords": ["spanish", "espanol", "english", "ingles", "bilingual", "bilingue", "language", "idioma", "lenguaje", "esl", "ell", "english learner", "habla espanol", "hablan espanol", "ayuda en espanol", "translate", "traducir"],
+      "content": "English is the primary language of instruction and of the curriculum. Spanish support may be provided for instruction, vocabulary, parents, reports, administrative communication and AI tools. Assessments are in English with appropriate accommodations. Spanish is not a separate subject, and Tampa Tower does not guarantee that every instructor is bilingual. Basic scholarship guidance is offered in English and Spanish."
+    },
+    {
+      "id": "previews-trial",
+      "title": "Samples, previews and trial sessions",
+      "status": "conditional",
+      "publish": true,
+      "last_reviewed": "2026-11-28",
+      "sources": ["owner-intake:Q31-35"],
+      "keywords": ["sample", "samples", "muestra", "muestras", "free", "gratis", "gratuito", "preview", "trial", "prueba", "clase de prueba", "demo", "demonstration", "consultation", "consulta", "try"],
+      "content": "Possible previews include selected free samples (worktexts, lesson plans, curriculum maps, assessments, videos and songs), consultations, demonstrations, educator previews, website samples, additional samples on request, and a trial session subject to terms. Trial fees, terms and availability are not confirmed. To request samples or a consultation, visitors should contact Tampa Tower: https://www.tampatower.org/contact/"
+    },
+    {
+      "id": "parent-support",
+      "title": "Support for parents",
+      "status": "conditional",
+      "publish": true,
+      "last_reviewed": "2026-11-28",
+      "sources": ["owner-intake:Q31-35"],
+      "keywords": ["parent support", "apoyo para padres", "training", "capacitacion", "orientation", "orientacion", "workshop", "taller", "how to teach", "como ensenar", "help parents", "ayuda a padres", "coaching"],
+      "content": "Parent support may include orientation, implementation training, planning, teaching demonstrations, reading and writing guidance, help administering assessments and interpreting progress, technology and AI guidance, differentiation, habits and behavior guidance, consultations, possible workshops and resources, all aimed at building parents' independence. Package inclusions and prices are not confirmed; visitors should contact Tampa Tower."
+    },
+    {
+      "id": "pods-overview",
+      "title": "Independent learning pods / co-op: what they are",
+      "status": "owner_confirmed",
+      "publish": true,
+      "last_reviewed": "2026-11-28",
+      "sources": ["owner-intake:Q36-44", "https://www.tampatower.org/programs/"],
+      "keywords": ["pod", "pods", "learning pod", "co op", "coop", "cooperativa", "microschool", "micro school", "group", "grupo", "socialize", "socializar", "campus", "branch", "sucursal", "franchise", "franquicia", "private school", "escuela privada"],
+      "content": "Families in Tampa Tower's program may have opportunities for their children to learn, practice, collaborate and socialize with other PEP and homeschool students in a small learning pod/co-op. Learning pods are independent, parent-organized or educator-initiated groups. They are not Tampa Tower campuses, branches or franchises, and taking part does not mean enrollment in a private school. Each pod chooses its own coordinator, family agreements, location, schedule, capacity, educators, finances and policies. Tampa Tower may connect families (with consent) and offer consultations, curriculum, training and academic support. Pod organizers are responsible for any applicable zoning, licensing, occupancy, fire safety and insurance requirements; Tampa Tower makes no blanket compliance determination."
+    },
+    {
+      "id": "pods-parent-role",
+      "title": "Parents' role in learning pods",
+      "status": "owner_confirmed",
+      "publish": true,
+      "last_reviewed": "2026-11-28",
+      "sources": ["owner-intake:Q36-44"],
+      "keywords": ["parent responsibilities", "responsabilidades", "volunteer", "voluntario", "drop off", "dejar", "stay", "quedarme", "parent presence", "transportation", "transporte", "rotation"],
+      "content": "Parents keep responsibility for their child's education, home education registration, scholarship accounts, attendance, transportation, home reinforcement, progress review, behavior, materials and devices as agreed, health and emergency information, agreed expenses and educational payments, evaluations and withdrawal. Drop-off may be possible where supervision and applicable requirements allow. Parent presence is optional, there are no mandatory minimum volunteer hours, and help is voluntary or by agreed rotation. Each independent pod sets its own policies."
+    },
+    {
+      "id": "pods-size-schedule",
+      "title": "Pod group size, grades and schedule",
+      "status": "conditional",
+      "publish": true,
+      "last_reviewed": "2026-11-28",
+      "sources": ["owner-intake:Q36-44"],
+      "keywords": ["class size", "tamano", "how many students", "cuantos estudiantes", "capacity", "capacidad", "ratio", "schedule", "horario", "hours", "horas", "days", "dias", "calendar", "calendario", "school year", "ano escolar", "half day", "medio dia", "summer", "verano", "seats", "cupos", "lugares", "available", "disponible", "tomorrow", "manana"],
+      "content": "Recommendations (not guarantees, and not legal occupancy limits): groups of about 10-12 students, subject to space, staffing and law, possibly starting with 2-3 students; no more than about 10-12 students per educator, with smaller groups as appropriate; K-8 depending on resources. Recommended framework: four instructional days with an optional fifth day for reinforcement or enrichment, core academics in the morning, a 36-week framework with year-round flexibility, and breaks. Exact schedules, hours and real-time seat availability are not confirmed; the assistant cannot check or reserve seats. Visitors should contact Tampa Tower: https://www.tampatower.org/contact/"
+    },
+    {
+      "id": "pods-joining",
+      "title": "How families join (participation steps)",
+      "status": "conditional",
+      "publish": true,
+      "last_reviewed": "2026-11-28",
+      "sources": ["owner-intake:Q36-44", "https://www.tampatower.org/programs/"],
+      "keywords": ["enroll", "enrollment", "inscribir", "inscribirme", "inscribo", "inscripcion", "matricular", "join", "unirse", "register", "registrarse", "sign up", "apply", "aplicar", "admission", "admision", "get started", "empezar", "waitlist", "lista de espera", "visit", "visitar", "tour"],
+      "content": "Typical steps: the family follows an applicable home-based education pathway; then a website inquiry or the Get Started form, an initial meeting, a visit with permission, an assessment, a records and needs review, agreement with the program's values, a family agreement, and possibly a trial. Entry may be year-round, and siblings are welcome subject to capacity; there may be a waitlist. Payment may be by eligible scholarship funds or private pay. Admission is not automatic. The assistant cannot enroll anyone. The Get Started form is https://forms.gle/GSf12Znbd63fsDfk7 and questions go to https://www.tampatower.org/contact/"
+    },
+    {
+      "id": "pods-facilities",
+      "title": "Pod facilities and locations",
+      "status": "conditional",
+      "publish": true,
+      "last_reviewed": "2026-11-28",
+      "sources": ["owner-intake:Q36-44"],
+      "keywords": ["facility", "facilities", "instalaciones", "building", "edificio", "house", "casa", "home based", "address", "direccion", "where is", "donde esta", "parking", "estacionamiento", "safety", "seguridad", "insurance", "seguro", "zoning"],
+      "content": "Pods may meet in residential spaces where permitted, commercial spaces or authorized community spaces. Tampa Tower may offer guidance on educational space, but organizers are responsible for facility compliance (zoning, occupancy, safety and insurance). No specific pod location or address has been verified for public sharing; visitors should contact Tampa Tower: https://www.tampatower.org/contact/"
+    },
+    {
+      "id": "pods-costs",
+      "title": "Pod shared costs and scholarship funds",
+      "status": "conditional",
+      "publish": true,
+      "last_reviewed": "2026-11-28",
+      "sources": ["owner-intake:Q36-44"],
+      "keywords": ["rent", "renta", "alquiler", "shared costs", "gastos compartidos", "utilities", "servicios", "pod expenses", "gastos del pod", "pay rent", "pagar renta", "operational costs"],
+      "content": "Independent pods may share operating expenses agreed by the families, such as rent, utilities, supplies, furniture, equipment, maintenance and insurance, ideally in writing with transparency and advance notice. These pod expenses are separate from Tampa Tower's charges. There is no assumption that shared operating costs such as rent qualify for scholarship funds; families must verify with the scholarship administrator (Step Up For Students) and current program rules: https://www.stepupforstudents.org/"
+    },
+    {
+      "id": "attendance",
+      "title": "Attendance and absences",
+      "status": "conditional",
+      "publish": true,
+      "last_reviewed": "2026-11-28",
+      "sources": ["owner-intake:Q45-51"],
+      "keywords": ["attendance", "asistencia", "absence", "absent", "ausencia", "falta", "faltar", "sick", "enfermo", "travel", "viaje", "vacation", "vacaciones", "missed work", "late", "tarde", "early dismissal"],
+      "content": "General attendance approach: flexibility for family responsibilities, events and travel; guidance on missed work; temporary remote instruction when available; independent digital practice; arrangements for extended absences; families communicate early dismissal. Consistency is encouraged, and parents are responsible for complying with applicable home education requirements. Specific punctuality, absence-notification and cancellation rules are not confirmed."
+    },
+    {
+      "id": "behavior",
+      "title": "Behavior and discipline",
+      "status": "owner_confirmed",
+      "publish": true,
+      "last_reviewed": "2026-11-28",
+      "sources": ["owner-intake:Q45-51"],
+      "keywords": ["behavior", "behaviour", "comportamiento", "conducta", "discipline", "disciplina", "bullying", "acoso", "punishment", "castigo", "conflict", "conflicto", "rules", "reglas"],
+      "content": "Behavior expectations focus on respect, kindness, cooperation and Bible-based character without doctrine, using positive reinforcement, clear age-appropriate expectations, developmentally appropriate discipline, self-regulation, peaceful conflict resolution, logical consequences, reflection, restorative practices, calming or movement breaks and bullying prevention. There is no corporal punishment, humiliation, ridicule, threats or public embarrassment. Significant incidents are documented and parents are informed; serious or persistent concerns may lead to a review of participation. Independent pods may set their own policies, subject to law."
+    },
+    {
+      "id": "activities",
+      "title": "Activities and socialization",
+      "status": "conditional",
+      "publish": true,
+      "last_reviewed": "2026-11-28",
+      "sources": ["owner-intake:Q45-51"],
+      "keywords": ["activities", "actividades", "field trip", "field trips", "excursion", "excursiones", "friends", "amigos", "social", "sports", "deportes", "play", "jugar", "outdoor", "aire libre", "events", "eventos", "extracurricular"],
+      "content": "Activities may include friendships and multi-age interaction, projects, play, outdoor recreation, PE and sports, music, STEM, coding, entrepreneurship, life skills, public speaking and reading, leadership, guided peer mentoring, field trips, voluntary service, family gatherings, collaboration between pods and supervised online social learning. Participation is voluntary, costs are shared transparently, and activities are not guaranteed at every pod."
+    },
+    {
+      "id": "supplies",
+      "title": "Supplies, devices and what to bring",
+      "status": "conditional",
+      "publish": true,
+      "last_reviewed": "2026-11-28",
+      "sources": ["owner-intake:Q45-51"],
+      "keywords": ["supplies", "utiles", "materiales escolares", "laptop", "computadora portatil", "tablet", "headphones", "audifonos", "uniform", "uniforme", "lunch", "almuerzo", "snack", "merienda", "bring", "traer", "dress code", "ropa", "internet"],
+      "content": "Materials may include the appropriate BiblELA worktexts, included or separate subscriptions, setup and basic technology help, physical books, shared libraries, manipulatives, printables and shared equipment, with personalized supply lists and advance notice of costs. Home internet is encouraged. Families generally provide meals, snacks and water unless arranged otherwise, and comfortable clothing; there is no Tampa Tower uniform. Families generally replace their own personal supplies. Whether a laptop, headphones or other specific items are required is not confirmed."
+    },
+    {
+      "id": "communication",
+      "title": "Communication with families",
+      "status": "conditional",
+      "publish": true,
+      "last_reviewed": "2026-11-28",
+      "sources": ["owner-intake:Q45-51"],
+      "keywords": ["communication", "comunicacion", "updates", "actualizaciones", "whatsapp", "text", "texto", "email", "correo", "phone", "telefono", "call", "llamar", "response time", "photos", "fotos", "video", "conference", "reunion"],
+      "content": "Communication may use direct educator contact, email, text, WhatsApp, phone, video or in-person meetings, authorized group announcements, possible weekly updates, quarterly reports and platform reports, in English or Spanish as available, during agreed reasonable hours. Behavior concerns are communicated privately. Identifying photos or videos are not shared publicly without authorization. No fixed response time is confirmed. Tampa Tower's public contact: support@tampatower.org, (813) 406-0306, https://www.tampatower.org/contact/"
+    },
+    {
+      "id": "withdrawal",
+      "title": "Withdrawal, cancellation and refunds",
+      "status": "conditional",
+      "publish": true,
+      "last_reviewed": "2026-11-28",
+      "sources": ["owner-intake:Q45-51"],
+      "keywords": ["withdraw", "withdrawal", "retirar", "retiro", "cancel", "cancellation", "cancelar", "cancelacion", "refund", "refunds", "reembolso", "devolucion", "leave", "dejar el programa", "quit", "transfer", "transferir", "switch schools", "cambiar de escuela"],
+      "content": "Families may withdraw, subject to their agreements; reasonable notice is encouraged. Tampa Tower may offer an optional consultation, available records, a possible final summary, portfolio help, and guidance on transitions to online, independent, other pod or school options. Purchased curriculum stays usable under its license. Outstanding obligations, refunds and cancellations follow the family's agreements and applicable scholarship program rules. There is no fixed notice period or refund policy confirmed; visitors should contact Tampa Tower for their situation: https://www.tampatower.org/contact/"
+    },
+    {
+      "id": "pod-startup",
+      "title": "Starting a new learning pod anywhere in Florida",
+      "status": "conditional",
+      "publish": true,
+      "last_reviewed": "2026-11-28",
+      "sources": ["owner-intake:Q45-51"],
+      "keywords": ["start a pod", "iniciar un pod", "empezar un pod", "crear un grupo", "open a pod", "abrir", "another city", "otra ciudad", "my city", "mi ciudad", "organizer", "organizador", "startup", "statewide", "todo florida"],
+      "content": "Tampa Tower may support parents or educators who want to start an independent learning pod elsewhere in Florida: consultation, connections with consent, educators, starting with 2-3 students, planning, curriculum licensing, training, parent orientation, technology setup, assessments, guidance on the learning environment, templates, scholarship purchasing guidance and ongoing support. The organizer keeps independent identity and regulatory and financial responsibility; a pod is not a franchise. No startup fees are confirmed. To discuss, visitors should contact Tampa Tower: https://www.tampatower.org/contact/"
+    },
+    {
+      "id": "scholarship-provider-status",
+      "title": "Step Up For Students provider status (PEP, FES-UA)",
+      "status": "external_verification_required",
+      "publish": true,
+      "last_reviewed": "2026-11-28",
+      "sources": ["https://www.tampatower.org/programs/", "owner-intake:Q52-57"],
+      "keywords": ["step up", "step up for students", "pep", "personalized education program", "fes", "fes ua", "fes-ua", "unique abilities", "habilidades unicas", "beca", "becas", "scholarship", "scholarships", "voucher", "accept", "aceptan", "approved provider", "proveedor aprobado", "ema", "marketplace", "find providers"],
+      "content": "Tampa Tower states that it is an approved Step Up For Students provider in the Home Education Instructional Program category, listed in the EMA directory; families should confirm the current listing and service categories in EMA. Its focus is PEP (Personalized Education Program) and FES-UA (Family Empowerment Scholarship for Students with Unique Abilities), not private-school scholarship acceptance. Eligible curriculum, instruction, assessments and online or in-person services may be paid through EMA or by reimbursement where the program rules permit. Private pay and arrangements for pending applicants may be possible. Tampa Tower does not administer scholarships and does not decide eligibility, approval, funding or whether an individual expense qualifies; PEP and FES-UA rules differ. Official information: https://www.stepupforstudents.org/ and https://ema.stepupforstudents.org/"
+    },
+    {
+      "id": "scholarship-guidance",
+      "title": "Free basic scholarship guidance (parents apply themselves)",
+      "status": "conditional",
+      "publish": true,
+      "last_reviewed": "2026-11-28",
+      "sources": ["owner-intake:Q52-57"],
+      "keywords": ["apply for scholarship", "solicitar beca", "aplicar beca", "application", "solicitud", "submit", "enviar", "help with scholarship", "ayuda con la beca", "eligibility", "elegibilidad", "eligible", "elegible", "qualify", "califico", "deadline", "fecha limite", "renewal", "renovacion", "waitlist", "denied", "negada", "residency", "residencia"],
+      "content": "Tampa Tower offers complimentary basic scholarship guidance in English and Spanish: comparing programs, general eligibility, applications, EMA navigation, documentation and residency, deadlines, renewal, new or pending applicants, waitlists, student learning plans, assessments, referrals for Unique Abilities documentation, published funding, budget planning, purchasing and transitions. Parents keep their own credentials and submit their own applications; Tampa Tower and this assistant cannot submit applications or determine eligibility. Complex issues are referred to official Step Up For Students support: https://www.stepupforstudents.org/ No outcome is guaranteed."
+    },
+    {
+      "id": "scholarship-payments",
+      "title": "Paying with scholarship funds (EMA invoices, reimbursement)",
+      "status": "conditional",
+      "publish": true,
+      "last_reviewed": "2026-11-28",
+      "sources": ["owner-intake:Q52-57"],
+      "keywords": ["invoice", "factura", "reimbursement", "reembolso de beca", "direct pay", "pago directo", "billing", "facturacion", "receipt", "recibo", "payment", "pago", "balance", "saldo", "insufficient", "private pay", "pago privado"],
+      "content": "Where program rules allow, eligible services may be paid directly through EMA, with itemized, student-specific invoices with dates and descriptions, or by reimbursement with receipts. Billing may be monthly, biweekly, weekly or per item, subject to agreement and program rules, with parent authorization. Tampa Tower can help families understand payment status, delays or denials, and private pay is possible if a balance is insufficient. Pod expenses are kept separate. Exact prices and deadlines are not confirmed; visitors should contact Tampa Tower: https://www.tampatower.org/contact/"
+    },
+    {
+      "id": "student-learning-plan",
+      "title": "Student Learning Plan (SLP)",
+      "status": "conditional",
+      "publish": true,
+      "last_reviewed": "2026-11-28",
+      "sources": ["owner-intake:Q52-57"],
+      "keywords": ["slp", "student learning plan", "plan de aprendizaje", "learning plan", "goals", "metas", "iep"],
+      "content": "Basic guidance on the Student Learning Plan (SLP) is free. It can cover an initial assessment, strengths and gaps, measurable goals, standards alignment, curriculum across subjects, intervention and enrichment, accommodations, schedule, progress monitoring with about quarterly reviews, adjustments and documentation, with bilingual support. Comprehensive SLP planning and monitoring may be contracted as a service. Parents review and submit the SLP themselves. An SLP is not an IEP."
+    },
+    {
+      "id": "annual-assessments",
+      "title": "Annual assessments for PEP / FES-UA",
+      "status": "external_verification_required",
+      "publish": true,
+      "last_reviewed": "2026-11-28",
+      "sources": ["owner-intake:Q52-57"],
+      "keywords": ["annual assessment", "evaluacion anual", "annual evaluation", "standardized test", "prueba estandarizada", "norm referenced", "requirement", "requisito", "satisfy", "cumple", "fast test", "iowa", "stanford", "test prep", "preparacion"],
+      "content": "Tampa Tower can give general guidance about official annual assessment requirements for PEP and applicable FES-UA arrangements: information about accepted tests, test selection, readiness and preparation, accommodations, interpreting results, and submission reminders. It administers official tests only when qualified and authorized; the specific tests it can administer and its qualifications are not confirmed. Tampa Tower's internal assessments do not necessarily satisfy the annual PEP or scholarship requirement. Families should verify which assessments are accepted and who is authorized to give them in the current Step Up For Students handbook: https://www.stepupforstudents.org/ Scores are not guaranteed."
+    },
+    {
+      "id": "scholarship-purchasing",
+      "title": "What scholarship funds can buy (no approved list)",
+      "status": "external_verification_required",
+      "publish": true,
+      "last_reviewed": "2026-11-28",
+      "sources": ["owner-intake:Q57"],
+      "keywords": ["can i use", "puedo usar", "buy with scholarship", "comprar con la beca", "eligible expense", "gasto elegible", "approved expense", "covered", "cubre", "laptop with pep", "computer with scholarship", "spend", "gastar", "purchase", "compra", "budget", "presupuesto", "pay for", "pagar con"],
+      "content": "Tampa Tower offers general purchasing guidance. Items families sometimes ask about include BiblELA, workbooks and textbooks, instruction and tutoring, online instruction, assessments, intervention, subscriptions and software, computers and tablets, assistive technology, books, supplies, manipulatives, STEM, coding, music, PE, field trips and electives, but ONLY where the applicable program rules authorize that specific expense. This is not an approved expense list, and PEP and FES-UA rules differ. Approval is never guaranteed; families should check the current guides, any pre-authorization requirements and limits with Step Up For Students: https://www.stepupforstudents.org/ Families are not required to spend funds with Tampa Tower."
+    },
+    {
+      "id": "home-education-law",
+      "title": "Florida home education registration and legal questions",
+      "status": "unknown",
+      "publish": true,
+      "last_reviewed": "2026-11-28",
+      "sources": ["owner-intake:J"],
+      "keywords": ["register homeschool", "registrar", "notice of intent", "aviso de intencion", "school district", "distrito escolar", "law", "ley", "legal", "compulsory attendance", "asistencia obligatoria", "homeschool requirements", "requisitos", "evaluation", "portfolio review", "lawyer", "abogado"],
+      "content": "Tampa Tower does not give legal advice or individual determinations about Florida home education registration, annual evaluations, compulsory attendance, PEP transitions, Unique Abilities eligibility or scholarship spending. Families should use current official resources: the Florida Department of Education (https://www.fldoe.org/) and Step Up For Students (https://www.stepupforstudents.org/). Parents remain responsible for complying with applicable Florida requirements."
+    },
+    {
+      "id": "unconfirmed-details",
+      "title": "Details the assistant does not have (refer to contact)",
+      "status": "unknown",
+      "publish": true,
+      "last_reviewed": "2026-11-28",
+      "sources": ["owner-intake:J"],
+      "keywords": ["teacher", "teachers", "maestro", "maestra", "maestros", "credentials", "credenciales", "qualified", "certified teacher", "background check", "antecedentes", "screening", "emergency", "emergencia", "accessibility", "accesibilidad", "wheelchair", "privacy policy", "politica de privacidad", "records retention", "hours", "horario de oficina", "open", "abierto", "appointment", "cita", "book", "reservar", "schedule a call", "agendar"],
+      "content": "The assistant has no confirmed information about exact prices or packages, office hours, seat availability, addresses, teacher names or credentials, enrollment dates, trial terms, refund rules, legal classifications, emergency procedures, background screening, insurance, accessibility features, official test administration, record retention or Tampa Tower's privacy policy. It cannot book appointments or reserve seats. For any of these, visitors should contact Tampa Tower directly: https://www.tampatower.org/contact/ (support@tampatower.org, (813) 406-0306)."
+    }
+  ]
+}

@@ -1,16 +1,32 @@
 {
   "name": "tampa-tower-academy",
   "type": "module",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "chatbot:build": "node scripts/build-chatbot.mjs",
+    "chatbot:review": "node scripts/build-chatbot.mjs --review",
+    "chatbot:eval": "node scripts/eval-chatbot.mjs",
+    "dev": "npm run chatbot:build && astro dev",
+    "dev:worker": "npm run build && wrangler dev",
+    "build": "npm run chatbot:build && astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "test": "npm run chatbot:build && vitest run",
+    "test:watch": "npm run chatbot:build && vitest",
+    "typecheck": "npm run chatbot:build && tsc -p worker/tsconfig.json",
+    "deploy:staging": "npm run build && wrangler deploy --env staging",
+    "deploy:production": "npm run build && wrangler deploy --env=\"\""
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.2.1",
     "astro": "^5.6.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261127.1",
+    "jsdom": "^26.1.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.0",
+    "wrangler": "^4.169.0"
   }
 }

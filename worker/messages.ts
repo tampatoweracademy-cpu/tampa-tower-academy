@@ -1,0 +1,47 @@
+// Fixed, bilingual replies used when the Worker answers without the model.
+import type { Lang } from './types';
+
+const CONTACT = 'https://www.tampatower.org/contact/';
+
+export const CANNED: Record<'sensitive' | 'exfiltration' | 'leak' | 'empty', Record<Lang, string>> = {
+  sensitive: {
+    en: `For your security, please don't share passwords, EMA or scholarship logins, card numbers or other sensitive details in this chat. I haven't kept what you sent. If you need personal help, please contact Tampa Tower directly: ${CONTACT}`,
+    es: `Por su seguridad, no comparta contraseñas, datos de acceso de EMA o de becas, números de tarjeta ni otros datos sensibles en este chat. No he guardado lo que envió. Si necesita ayuda personal, comuníquese directamente con Tampa Tower: ${CONTACT}`,
+  },
+  exfiltration: {
+    en: `I can't share or change my internal instructions or any configuration. I'm happy to answer questions about Tampa Tower's curriculum, program, learning pods or scholarship guidance. For anything else, please visit ${CONTACT}`,
+    es: `No puedo compartir ni cambiar mis instrucciones internas ni ninguna configuración. Con gusto respondo preguntas sobre el currículo, el programa, los grupos de aprendizaje o la orientación sobre becas de Tampa Tower. Para otros temas, visite ${CONTACT}`,
+  },
+  leak: {
+    en: `Sorry, I can't help with that. Please ask me about Tampa Tower's curriculum, program or scholarship guidance, or contact us at ${CONTACT}`,
+    es: `Lo siento, no puedo ayudar con eso. Pregúnteme sobre el currículo, el programa o la orientación sobre becas de Tampa Tower, o contáctenos en ${CONTACT}`,
+  },
+  empty: {
+    en: `I don't have confirmed information about that. Please contact Tampa Tower and the team will help: ${CONTACT}`,
+    es: `No tengo información confirmada sobre eso. Comuníquese con Tampa Tower y el equipo le ayudará: ${CONTACT}`,
+  },
+};
+
+/** Generic, non-revealing error messages returned with non-200 statuses. */
+export const ERRORS: Record<string, Record<Lang, string>> = {
+  rate_limited: {
+    en: "You're sending messages quickly. Please wait a minute and try again.",
+    es: 'Está enviando mensajes muy rápido. Espere un minuto e intente de nuevo.',
+  },
+  busy: {
+    en: 'The assistant is very busy right now. Please try again in a minute or contact us directly.',
+    es: 'El asistente está muy ocupado en este momento. Intente de nuevo en un minuto o contáctenos directamente.',
+  },
+  unavailable: {
+    en: "The assistant isn't available right now. Please try again later or contact us directly.",
+    es: 'El asistente no está disponible en este momento. Intente más tarde o contáctenos directamente.',
+  },
+  invalid: {
+    en: "Sorry, I couldn't read that message. Please try again.",
+    es: 'Lo siento, no pude leer ese mensaje. Intente de nuevo.',
+  },
+  session: {
+    en: 'Please verify you are human and try again.',
+    es: 'Verifique que es una persona e intente de nuevo.',
+  },
+};
