@@ -35,10 +35,10 @@ function index(records: KnowledgeRecord[]): Indexed[] {
         .filter(Boolean)
         .map((text) => {
           const words = text.split(' ').length;
-          // Two-letter tokens ("ai", "pe", "ia") are noisy, so they weigh less and need a
-          // second match to count. Three-letter keywords are usually key acronyms
-          // (PEP, EMA, FES, SLP, IEP, DOE) and must match on their own.
-          const weight = words > 1 ? 2 + words : text.length <= 2 ? 0.75 : 1.5;
+          // Every single-word keyword counts on its own, however short: the shortest
+          // ones are usually the key acronyms visitors type (UA, PEP, EMA, SLP, IEP).
+          // Down-weighting them caused "Do you work with PEP/UA?" to match nothing.
+          const weight = words > 1 ? 2 + words : 1.5;
           return { text, weight };
         }),
     }));

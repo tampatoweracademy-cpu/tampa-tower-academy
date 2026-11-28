@@ -25,7 +25,8 @@ const errors = [];
 const fail = (msg) => errors.push(msg);
 
 // ---- system prompt ----------------------------------------------------------
-const rawPrompt = readFileSync(promptPath, 'utf8');
+// Normalize Windows line endings (Git may check files out with CRLF on Windows).
+const rawPrompt = readFileSync(promptPath, 'utf8').replace(/\r\n/g, '\n');
 const sep = rawPrompt.indexOf('\n---\n');
 if (sep === -1) fail('system-prompt.md: missing the "---" line that separates maintainer notes from the prompt');
 const systemPrompt = (sep === -1 ? rawPrompt : rawPrompt.slice(sep + 5)).trim();

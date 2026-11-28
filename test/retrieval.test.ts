@@ -54,17 +54,58 @@ describe('retrieval (acceptance questions)', () => {
     ['¿Celebran cumpleaños o Navidad?', 'holidays-celebrations'],
     ['¿Tienen grupos de aprendizaje o co-op?', 'pods-overview'],
     ['¿Pueden diagnosticar dislexia?', 'accommodations'],
-    ['¿Cómo me inscribo?', 'pods-joining'],
+    ['¿Cómo me inscribo?', 'getting-started'],
     ['What grades does BiblELA cover?', 'biblela-curriculum'],
     ['What is your refund policy?', 'withdrawal'],
     // Regression: short acronyms alone must find the scholarship records (live bug 2026-11-28).
     ['Do you work with PEP?', 'scholarship-provider-status'],
     ['Do you take FES-UA?', 'scholarship-provider-status'],
-    ['Can I pay through EMA?', 'scholarship-provider-status'],
+    ['Can I pay through EMA?', 'scholarship-payments'],
     ['¿Trabajan con PEP?', 'scholarship-provider-status'],
     ['Do you help with the SLP?', 'student-learning-plan'],
+    // Regression: two-letter acronym (live bug 2026-11-28).
+    ['Do you work with UA?', 'scholarship-provider-status'],
+    ['¿Aceptan la beca UA?', 'scholarship-provider-status'],
+    ['Do you accept the Family Empowerment Scholarship?', 'scholarship-provider-status'],
+    ['Do you use AI with students?', 'ai-technology'],
+    ['Is there PE?', 'other-subjects-platforms'],
+    // Owner knowledge base 2026-11-28: quick questions shown in the widget.
+    ['What is BiblELA?', 'biblela-curriculum'],
+    ['Do you accept Step Up for Students?', 'scholarship-provider-status'],
+    ['What is a learning pod?', 'pods-overview'],
+    ['Do you offer online classes?', 'delivery-options'],
+    ['How can I get started?', 'getting-started'],
+    ['Can I become an educator?', 'educator-partnerships'],
+    ['Can I see curriculum samples?', 'previews-trial'],
+    ['¿Aceptan las becas de Step Up for Students?', 'scholarship-provider-status'],
+    ['¿Ofrecen clases en línea?', 'delivery-options'],
+    ['¿Puedo ser educador?', 'educator-partnerships'],
+    ['¿Puedo ver muestras del currículo?', 'previews-trial'],
+    // Owner knowledge base 2026-11-28: new topics.
+    ['Do you accept FTC or FES-EO scholarships?', 'scholarship-provider-status'],
+    ['Do I need a scholarship?', 'tuition-fees'],
+    ['Can I teach BiblELA to other homeschooling students?', 'formats-licensing'],
+    ['Are your teachers certified?', 'educator-qualifications'],
+    ['My child has allergies, who do I tell?', 'safety-health'],
+    ['Are online sessions recorded?', 'privacy'],
+    ['I have a complaint about billing', 'complaints'],
+    ['Is my child gifted?', 'gifted-outcomes'],
+    ['Do I have to spend my whole balance with you?', 'scholarship-purchasing'],
+    ['Do you do annual homeschool evaluations?', 'home-education-law'],
+    ['¿Qué es la doctrina de los Testigos de Jehová?', 'bible-approach'],
   ])('%s -> includes %s', (q, expected) => {
     expect(ids(q)).toContain(expected);
+  });
+
+  it('every keyword, asked on its own, finds its own record', () => {
+    // Guards against any keyword (however short) being too weak to match by itself.
+    const misses: string[] = [];
+    for (const r of KNOWLEDGE.filter((k) => !k.always)) {
+      for (const kw of r.keywords) {
+        if (!retrieve(KNOWLEDGE, kw).scored.some((s) => s.id === r.id)) misses.push(`${r.id}: "${kw}"`);
+      }
+    }
+    expect(misses).toEqual([]);
   });
 
   it('sends only a few records, never the whole knowledge base', () => {

@@ -25,21 +25,30 @@ describe('knowledge base', () => {
     expect(byId.core.content).toMatch(/approved Step Up For Students provider/);
     expect(byId.core.content).toMatch(/PEP/);
     expect(byId.core.content).toMatch(/confirm the listing in EMA/);
+    expect(byId.core.content).toMatch(/accepts PEP .* and FES-UA \(Family Empowerment Scholarship for Students with Unique Abilities, often called UA\) scholarship funds as a form of payment/);
+    expect(byId.core.content).toMatch(/NOT affiliated with Step Up For Students, PEP or FES-UA/);
+    expect(byId.core.content).toMatch(/does not administer scholarships/);
   });
 
   it('never makes forbidden positive claims', () => {
     const forbidden = [
       /\bis (?:a|an) (?:private school|franchise|scholarship administrator|religious organization)\b/i,
       /\bis accredited\b/i,
-      /\bguarantee(?:s|d)? (?:admission|results|outcomes|approval|funding|scores)\b/i,
       /\$\s?\d/, // no dollar amounts anywhere
     ];
     for (const re of forbidden) expect(allText).not.toMatch(re);
   });
 
+  it('mentions guarantees only to deny them', () => {
+    const sentences = allText.split(/(?<=[.!?])\s+/).filter((s) => /\bguarantee/i.test(s));
+    for (const s of sentences) expect(s, s).toMatch(/\b(?:not|no|never|nor|without)\b/i);
+  });
+
   it('mentions official affiliation or partnership only to deny it', () => {
     const sentences = allText.split(/(?<=[.!?])\s+/);
     for (const s of sentences.filter((x) => /\b(?:official(?:ly)?|endorsed|sponsored|affiliated|partnership)\b/i.test(x))) {
+      // "Educator partnership opportunities" are a service Tampa Tower offers, not an affiliation claim.
+      if (/partnership opportunit|educator partnership/i.test(s)) continue;
       if (/\b(?:affiliated|endorsed|sponsored|partnership|partner)\b/i.test(s)) {
         expect(s, s).toMatch(/\b(?:not|no|none|never|nor|without)\b/i);
       }
@@ -53,8 +62,11 @@ describe('knowledge base', () => {
 
   it('states tuition facts without inventing amounts', () => {
     const t = byId['tuition-fees'].content;
-    expect(t).toMatch(/no application or registration fees/i);
-    expect(t).toMatch(/no separate fee to take part in the learning pod/i);
+    // Owner-approved wording (knowledge base 2026-11-28, s37 and example answers).
+    expect(t).toMatch(/does not charge school tuition, application fees or registration fees for participation in independent learning pods/i);
+    expect(t).toMatch(/Curriculum and professional educational services may have associated fees/);
+    expect(t).toMatch(/not entirely free/);
+    expect(t).toMatch(/never invents prices/);
     expect(t).toContain(CONTACT_URL);
     expect(t).not.toMatch(/\d{2,}\s*(?:dollars|usd)/i);
   });
@@ -71,7 +83,7 @@ describe('knowledge base', () => {
   });
 
   it('declines diagnosis and keeps standards alignment separate from accreditation', () => {
-    expect(byId.accommodations.content).toMatch(/does not diagnose/);
+    expect(byId.accommodations.content).toMatch(/does not provide medical diagnoses/);
     expect(byId['standards-accreditation'].content).toMatch(/Standards alignment is not accreditation/);
   });
 

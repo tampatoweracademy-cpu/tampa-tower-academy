@@ -9,6 +9,11 @@ const ALLOWED_HOSTS = new Set([
   'stepupforstudents.org',
   'ema.stepupforstudents.org',
   'www.fldoe.org',
+  'www.cpalms.org',
+  'www.floridastudents.org',
+  'flhef.org',
+  'www.jw.org',
+  'wol.jw.org',
 ]);
 
 const URL_RE = /https:\/\/[^\s<>"'()]+/g;

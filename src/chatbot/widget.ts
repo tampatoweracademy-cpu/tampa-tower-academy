@@ -65,7 +65,29 @@ export function initChatWidget(root: HTMLElement): void {
     $(root, '[data-chat-send-label]').textContent = t.send;
     closeBtn.setAttribute('aria-label', t.close);
     clearBtn.textContent = t.clear;
+    renderSuggestions();
     updateCounter();
+  }
+
+  // Quick-question buttons under the welcome message; shown only before the first question.
+  const suggestions = $(root, '[data-chat-suggestions]');
+  function renderSuggestions(): void {
+    suggestions.setAttribute('aria-label', t.suggestionsLabel);
+    suggestions.replaceChildren(
+      ...t.suggestions.map((q) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'tt-chip';
+        b.textContent = q;
+        b.addEventListener('click', () => {
+          if (busy) return;
+          input.value = q;
+          form.requestSubmit();
+        });
+        return b;
+      }),
+    );
+    suggestions.hidden = messages.length > 0;
   }
 
   function maxChars(): number {
@@ -191,6 +213,8 @@ export function initChatWidget(root: HTMLElement): void {
     return new Promise<string>((resolve, reject) => {
       tsResolve = resolve;
       tsReject = reject;
+      // Show the box only while a check may need the visitor; hide it again on success.
+      tsBox.hidden = false;
       if (tsWidgetId) {
         ts.reset(tsWidgetId);
         return;
@@ -200,7 +224,10 @@ export function initChatWidget(root: HTMLElement): void {
         appearance: 'interaction-only',
         size: 'flexible',
         language: uiLang,
-        callback: (token: string) => tsResolve?.(token),
+        callback: (token: string) => {
+          setTimeout(() => (tsBox.hidden = true), 800);
+          tsResolve?.(token);
+        },
         'error-callback': () => tsReject?.(new Error('turnstile')),
         'expired-callback': () => undefined,
       });
@@ -311,6 +338,7 @@ export function initChatWidget(root: HTMLElement): void {
   clearBtn.addEventListener('click', () => {
     messages = [];
     log.querySelectorAll('.tt-msg:not(.tt-welcome)').forEach((el) => el.remove());
+    suggestions.hidden = false;
     input.value = '';
     updateCounter();
     announce(t.cleared);
@@ -335,6 +363,7 @@ export function initChatWidget(root: HTMLElement): void {
       return;
     }
     messages.push({ role: 'user', content: text });
+    suggestions.hidden = true;
     addBubble('user', text);
     input.value = '';
     updateCounter();

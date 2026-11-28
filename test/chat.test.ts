@@ -59,6 +59,34 @@ describe('scholarship questions are grounded in qualified knowledge', () => {
     expect(system).toContain('https://www.stepupforstudents.org/');
   });
 
+  it.each([
+    ['Tampa Tower states that it is affiliated with FES-UA.', 'en', 'Do you work with UA?'],
+    ['Tampa Tower has a relationship with FES-UA, but I do not have details.', 'en', 'Do you work with UA?'],
+    ['We are partnered with Step Up For Students.', 'en', 'Do you work with Step Up?'],
+    ['Tampa Tower está afiliada a la beca PEP.', 'es', '¿Trabajan con PEP?'],
+  ])('replaces an "affiliated" scholarship reply with the accepts-as-payment answer: %s', async (bad, lang, q) => {
+    const { env } = makeEnv({}, { response: bad });
+    const { data } = await call(env, chatRequest(ask(q)));
+    expect(data.lang).toBe(lang);
+    expect(data.reply).toMatch(lang === 'en' ? /accepts PEP and FES-UA .* as payment/ : /acepta fondos de las becas PEP y FES-UA/);
+    expect(data.reply).toMatch(lang === 'en' ? /not affiliated/ : /no está afiliada/);
+  });
+
+  it('keeps correct scholarship replies untouched', async () => {
+    const good = 'Yes, Tampa Tower accepts FES-UA scholarship funds as payment for eligible services. It is not affiliated with Step Up For Students.';
+    const { env } = makeEnv({}, { response: good });
+    const { data } = await call(env, chatRequest(ask('Do you work with UA?')));
+    expect(data.reply).toBe(good);
+  });
+
+  it('the scholarship records and prompt describe funds as accepted payment, never affiliation', async () => {
+    const { env, run } = makeEnv();
+    await call(env, chatRequest(ask('Do you work with UA?')));
+    const system = sentMessages(run)[0].content;
+    expect(system).toMatch(/accepts PEP .* and FES-UA .* as a form of payment/);
+    expect(system).toMatch(/Never say Tampa Tower is affiliated, partnered, associated/);
+  });
+
   it('sends only the retrieved records, not the whole knowledge base', async () => {
     const { env, run } = makeEnv();
     await call(env, chatRequest(ask('How much is tuition?')));
