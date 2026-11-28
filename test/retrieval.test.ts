@@ -63,8 +63,25 @@ describe('retrieval (acceptance questions)', () => {
     ['Can I pay through EMA?', 'scholarship-provider-status'],
     ['¿Trabajan con PEP?', 'scholarship-provider-status'],
     ['Do you help with the SLP?', 'student-learning-plan'],
+    // Regression: two-letter acronym (live bug 2026-11-28).
+    ['Do you work with UA?', 'scholarship-provider-status'],
+    ['¿Aceptan la beca UA?', 'scholarship-provider-status'],
+    ['Do you accept the Family Empowerment Scholarship?', 'scholarship-provider-status'],
+    ['Do you use AI with students?', 'ai-technology'],
+    ['Is there PE?', 'other-subjects-platforms'],
   ])('%s -> includes %s', (q, expected) => {
     expect(ids(q)).toContain(expected);
+  });
+
+  it('every keyword, asked on its own, finds its own record', () => {
+    // Guards against any keyword (however short) being too weak to match by itself.
+    const misses: string[] = [];
+    for (const r of KNOWLEDGE.filter((k) => !k.always)) {
+      for (const kw of r.keywords) {
+        if (!retrieve(KNOWLEDGE, kw).scored.some((s) => s.id === r.id)) misses.push(`${r.id}: "${kw}"`);
+      }
+    }
+    expect(misses).toEqual([]);
   });
 
   it('sends only a few records, never the whole knowledge base', () => {
