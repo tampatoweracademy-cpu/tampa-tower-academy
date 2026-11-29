@@ -54,9 +54,7 @@ subject in frame.
 Images are optimized with [sharp](https://sharp.pixelplumbing.com/) through
 one-off scripts in `scripts/` — see `process-images.mjs` and
 `process-curriculum-crest.mjs`, which builds all three crest files from
-`incoming/curriculum-crest.webp`. (`process-logo.mjs` and
-`process-logo-dark.mjs` made the earlier Academy crest and are kept for
-reference; running them would bring the old crest back.) The pattern is: drop the original in `incoming/`
+`incoming/curriculum-crest.webp`. The pattern is: drop the original in `incoming/`
 (gitignored, so originals stay out of the repo), run the script, and commit the
 optimized result in `public/images/`. This is not part of `npm run build`; it is
 run by hand when an image changes.
